@@ -11,7 +11,7 @@ const messages: Record<Action, string> = {
   search: 'Product search will be available in Phase 9.',
 };
 
-export function Header({ cartCount = 0 }: { cartCount?: number }) {
+export function Header({ cartCount = 0, announcement = 'Everyday wellness, beautifully simple.' }: { cartCount?: number; announcement?: string }) {
   const [notice, setNotice] = useState<Action | null>(null);
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -32,12 +32,12 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
   return (
     <header className="site-header">
       <div className="announcement">
-        <span>Everyday wellness, beautifully simple.</span>
+        <span>{announcement}</span>
       </div>
       <div className="header-surface">
         <div className="header-inner">
           <button type="button" className="header-action menu-action" aria-label="Shopping menu" aria-expanded={notice === 'menu'} aria-controls="header-notice" onClick={() => toggle('menu')}>
-            <Icon name="menu" />
+            <Icon name="menu" size={22} />
           </button>
 
           <a className="brand" href="./" aria-label="Signature Market home">
@@ -46,18 +46,18 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
 
           <div className="header-actions">
             <button type="button" className="header-action account-action" aria-label="My account" aria-expanded={notice === 'account'} aria-controls="header-notice" onClick={() => toggle('account')}>
-              <Icon name="account" />
+              <Icon name="account" size={22} />
               <span className="action-label">Account</span>
             </button>
             <button type="button" className="header-action bag-action" aria-label={`Shopping bag, ${count} items`} aria-expanded={notice === 'bag'} aria-controls="header-notice" onClick={() => toggle('bag')}>
-              <span className="bag-icon"><Icon name="bag"/><span className="bag-count" aria-hidden="true">{count > 99 ? '99+' : count}</span></span>
+              <span className="bag-icon"><Icon name="bag" size={22}/><span className="bag-count" aria-hidden="true">{count > 99 ? '99+' : count}</span></span>
               <span className="action-label">Bag</span>
             </button>
           </div>
 
           <form className="search-field" role="search" onSubmit={event => { event.preventDefault(); if (query.trim()) setNotice('search'); else inputRef.current?.focus(); }}>
-            <button type="submit" className="search-trigger" aria-label="Submit product search"><Icon name="search" size={22}/></button>
-            <input ref={inputRef} type="search" name="q" aria-label="Search products" placeholder="Search your healthy favourites" value={query} onChange={event => setQuery(event.target.value)} enterKeyHint="search" autoComplete="off" />
+            <button type="submit" className="search-trigger" aria-label="Submit product search"><Icon name="search" size={20}/></button>
+            <input ref={inputRef} type="search" name="q" aria-label="Search products" placeholder="Find your favourites" value={query} onChange={event => setQuery(event.target.value)} enterKeyHint="search" autoComplete="off" />
             {query && <button type="button" className="search-clear" aria-label="Clear search" onClick={() => { setQuery(''); inputRef.current?.focus(); }}>×</button>}
           </form>
         </div>

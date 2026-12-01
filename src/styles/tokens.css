@@ -1,0 +1,6 @@
+:root {
+ --leaf:#7CC244;--signature-green:#5DAC46;--forest:#294C36;--botanical:#DDE8D4;--canvas:#FAF9F5;--surface:#FFFFFF;--border:#E5E8E0;--muted:#646D62;--ink:#292D27;--sale:#A64036;--gold:#E5AF66;--success:#267447;
+ --font-ui:'Plus Jakarta Sans Variable',system-ui,sans-serif;--font-editorial:'Fraunces Variable',Georgia,serif;
+ --radius-card:16px;--radius-button:12px;--radius-search:14px;--touch:44px;--page-width:1440px;--gutter:16px;--motion:200ms;
+ color-scheme:light;
+}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Icon } from '../../components/Icon';
 import type { IconName } from '../../components/Icon';
 import { MembershipCard } from './MembershipCard';
+import { DigitalMembershipCard } from './DigitalMembershipCard';
 import { membershipTiers, tierNames } from './membershipTiers';
 import type { MembershipTier } from './membershipTiers';
 import './AccountPage.css';
@@ -64,10 +65,7 @@ export function AccountPage() {
           </section>
           {isMemberPreview ? <>
             <MembershipCard tier={tier} onBenefits={() => setNotice('Tier benefits and qualification requirements have not yet been verified.')} onCredit={() => setNotice('Store credit balance and transaction history require an authorised account service.')}/>
-            <details className="digital-member-card">
-              <summary><span className="digital-member-icon"><Icon name="barcode" size={24}/></span><span className="digital-member-copy"><strong>Digital membership card</strong><small>Tap to view membership card</small></span><span className="digital-member-chevron"><Icon name="next" size={18}/></span></summary>
-              <div className="digital-member-empty"><Icon name="barcode" size={36}/><strong>Barcode unavailable</strong><p>Your real membership barcode will appear here after secure account integration. This preview cannot be scanned or used in store.</p></div>
-            </details>
+            <DigitalMembershipCard tier={tier}/>
             <section className="account-card shopping-card" aria-labelledby="benefits-title"><h2 id="benefits-title">Your benefits</h2><div className="account-shortcuts">{memberBenefits.map(item => <button type="button" key={item.label} onClick={() => show(item)}><span className="account-shortcut-icon"><Icon name={item.icon} size={23}/></span><span>{item.label}</span></button>)}</div></section>
           </> : <section className="membership-card" aria-labelledby="membership-title">
             <div className="membership-top"><p>SIGNATURE MEMBERSHIP</p><Icon name="plant" size={25}/></div>
@@ -93,7 +91,7 @@ export function AccountPage() {
           </section>
         </div>
       </div>
-      <p className="account-footer">Everyday wellness, beautifully simple.<span>Development preview · V1.5.1</span></p>
+      <p className="account-footer">Everyday wellness, beautifully simple.<span>Development preview · V1.5.2</span></p>
       {notice && <div className="account-notice" role="region" aria-label="Feature availability"><p role="status">{notice}</p><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><Icon name="close" size={20}/></button></div>}
     </main>
   );

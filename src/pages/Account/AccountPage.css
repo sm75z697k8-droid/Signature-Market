@@ -53,18 +53,11 @@
 .member-benefits { display:flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:8px 12px; border:1px solid var(--member-line); border-radius:999px; background:transparent; color:var(--member-ink); font-size:11px; font-weight:650; }
 .member-tier-card button:focus-visible { outline-color:var(--member-ink); }
 .digital-member-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-card); }
-.digital-member-card summary { display:flex; align-items:center; gap:12px; min-height:76px; padding:12px; list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-.digital-member-card summary::-webkit-details-marker { display:none; }
-.digital-member-card summary:focus-visible { outline:2px solid var(--forest); outline-offset:3px; border-radius:var(--radius-card); }
 .digital-member-icon { display:grid; place-items:center; flex:0 0 48px; height:48px; background:#edf2e8; color:var(--forest); border-radius:13px; }
 .digital-member-copy { display:grid; flex:1; gap:4px; min-width:0; }
 .digital-member-copy strong { font-size:13px; }
 .digital-member-copy small { font-size:11px; color:var(--muted); }
 .digital-member-chevron { color:var(--muted); display:flex; transition:transform 200ms ease; }
-.digital-member-card[open] .digital-member-chevron { transform:rotate(90deg); }
-.digital-member-empty { display:grid; justify-items:center; gap:10px; margin:0 12px 12px; border-top:1px solid var(--border); padding:20px 12px 12px; color:var(--muted); text-align:center; }
-.digital-member-empty strong { font-size:13px; color:var(--forest); }
-.digital-member-empty p { font-size:12px; line-height:1.6; margin:0; }
 .member-preview-controls { display:grid; gap:10px; margin:0 0 22px; border:1px dashed var(--border); border-radius:var(--radius-card); background:var(--surface); padding:12px; }
 .member-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .member-preview-heading strong { font-size:12px; color:var(--forest); }

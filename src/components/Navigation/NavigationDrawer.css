@@ -15,16 +15,14 @@
 .navigation-drawer::backdrop { background: transparent; }
 /* The dialog itself supplies the scrim so its fade follows the same state as the panel. */
 .navigation-drawer {
-  --drawer-open-time: 900ms;
-  --drawer-close-time: 750ms;
-  --drawer-open-ease: cubic-bezier(.55, 0, .28, 1);
-  --drawer-close-ease: cubic-bezier(.15, .65, .35, 1);
+  /* Symmetric motion: opening and closing retrace the same easing curve. */
+  --drawer-motion-time: 850ms;
+  --drawer-motion-ease: cubic-bezier(.55, 0, .45, 1);
   background: rgba(20, 32, 23, 0);
-  transition: background-color var(--drawer-close-time) var(--drawer-close-ease);
+  transition: background-color var(--drawer-motion-time) var(--drawer-motion-ease);
 }
 .navigation-drawer.is-visible {
   background-color: rgba(20, 32, 23, .45);
-  transition: background-color var(--drawer-open-time) var(--drawer-open-ease);
 }
 .drawer-panel {
   width: min(88%, 380px);
@@ -35,12 +33,11 @@
   box-shadow: 8px 0 32px rgba(22, 34, 25, .12);
   padding-top: env(safe-area-inset-top, 0px);
   transform: translate3d(-100%, 0, 0);
-  transition: transform var(--drawer-close-time) var(--drawer-close-ease);
+  transition: transform var(--drawer-motion-time) var(--drawer-motion-ease);
   pointer-events: none;
 }
 .navigation-drawer.is-visible .drawer-panel {
   transform: translate3d(0, 0, 0);
-  transition: transform var(--drawer-open-time) var(--drawer-open-ease);
   pointer-events: auto;
 }
 .drawer-heading {

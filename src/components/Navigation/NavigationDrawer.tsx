@@ -72,7 +72,7 @@ export function NavigationDrawer({ open, onClose, onSelect }: Props) {
       // Use the CSS transition duration so the fallback cannot cut off slower motion.
       const duration = getComputedStyle(panel).transitionDuration.split(',')[0].trim();
       const milliseconds = parseFloat(duration) * (duration.endsWith('ms') ? 1 : 1000);
-      fallback = window.setTimeout(finish, (Number.isFinite(milliseconds) ? milliseconds : 750) + 150);
+      fallback = window.setTimeout(finish, (Number.isFinite(milliseconds) ? milliseconds : 850) + 150);
     }
 
     return () => {

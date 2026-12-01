@@ -39,3 +39,39 @@
 @media (min-width:768px) { .account-page { padding:32px 32px 48px; } .account-layout { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:24px; } .account-primary,.account-secondary { gap:20px; } .account-card { padding:22px 22px 10px; } }
 @media (max-width:340px) { .account-page { padding-inline:12px; } .account-card { padding-inline:10px; } .account-shortcut-icon { width:44px; height:44px; } .membership-card { padding:18px; } }
 @media (hover:hover) and (pointer:fine) { .account-back:hover { text-decoration:underline; } .account-rows button:hover { background:var(--canvas); } .account-shortcuts button:hover .account-shortcut-icon { background:var(--botanical); } }
+
+/* V1.5.1 member layout: one component, three tier palettes. */
+.member-tier-card { --member-ink:#fff; --member-soft:#d5e4f7; --member-line:#829fc3; background:#294d79; color:var(--member-ink); }
+.member-tier-card[data-tier="gold"] { --member-ink:#493715; --member-soft:#604919; --member-line:#a78b50; background:#e3c481; }
+.member-tier-card[data-tier="platinum"] { --member-ink:#fff; --member-soft:#e1e6eb; --member-line:#a5adb3; background:#555d63; }
+.member-tier-card .membership-top { color:var(--member-soft); }
+.member-tier-card h2 { margin-bottom:22px; font-size:clamp(32px,4vw,42px); }
+.member-tier-bottom { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:15px; border-top:1px solid var(--member-line); }
+.member-credit { display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:0; min-height:44px; color:var(--member-ink); background:transparent; border:0; text-align:left; }
+.member-credit span { font-size:12px; color:var(--member-soft); }
+.member-credit strong { font-size:23px; font-weight:650; font-variant-numeric:tabular-nums; }
+.member-benefits { display:flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:8px 12px; border:1px solid var(--member-line); border-radius:999px; background:transparent; color:var(--member-ink); font-size:11px; font-weight:650; }
+.member-tier-card button:focus-visible { outline-color:var(--member-ink); }
+.digital-member-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-card); }
+.digital-member-card summary { display:flex; align-items:center; gap:12px; min-height:76px; padding:12px; list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.digital-member-card summary::-webkit-details-marker { display:none; }
+.digital-member-card summary:focus-visible { outline:2px solid var(--forest); outline-offset:3px; border-radius:var(--radius-card); }
+.digital-member-icon { display:grid; place-items:center; flex:0 0 48px; height:48px; background:#edf2e8; color:var(--forest); border-radius:13px; }
+.digital-member-copy { display:grid; flex:1; gap:4px; min-width:0; }
+.digital-member-copy strong { font-size:13px; }
+.digital-member-copy small { font-size:11px; color:var(--muted); }
+.digital-member-chevron { color:var(--muted); display:flex; transition:transform 200ms ease; }
+.digital-member-card[open] .digital-member-chevron { transform:rotate(90deg); }
+.digital-member-empty { display:grid; justify-items:center; gap:10px; margin:0 12px 12px; border-top:1px solid var(--border); padding:20px 12px 12px; color:var(--muted); text-align:center; }
+.digital-member-empty strong { font-size:13px; color:var(--forest); }
+.digital-member-empty p { font-size:12px; line-height:1.6; margin:0; }
+.member-preview-controls { display:grid; gap:10px; margin:0 0 22px; border:1px dashed var(--border); border-radius:var(--radius-card); background:var(--surface); padding:12px; }
+.member-preview-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.member-preview-heading strong { font-size:12px; color:var(--forest); }
+.member-preview-heading p { font-size:11px; color:var(--muted); line-height:1.5; margin:4px 0 0; }
+.member-preview-heading a { display:flex; align-items:center; flex-shrink:0; min-height:44px; font-size:11px; font-weight:650; color:var(--forest); }
+.member-tier-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; background:var(--canvas); border-radius:12px; padding:4px; }
+.member-tier-switch button { min-height:44px; border:1px solid transparent; border-radius:9px; background:transparent; color:var(--muted); font-size:12px; font-weight:650; }
+.member-tier-switch button[aria-pressed="true"] { background:var(--surface); border-color:var(--border); color:var(--forest); }
+.member-preview-link { display:flex; min-height:44px; gap:8px; align-items:center; justify-content:center; font-size:12px; font-weight:650; color:var(--forest); text-decoration:none; }
+@media(max-width:340px) { .member-benefits { padding-inline:8px; } .member-credit strong { font-size:20px; } }

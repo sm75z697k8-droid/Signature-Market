@@ -14,7 +14,7 @@
 .signature-personal .member-tier-card { position:relative; isolation:isolate; border-radius:24px; padding:20px; background:linear-gradient(125deg,#203f66 0%,#294d79 50%,#355b85 100%); }
 .signature-personal .member-tier-card[data-tier="gold"] { background:linear-gradient(125deg,#f2dba3 0%,#e3c481 54%,#d5b36a 100%); }
 .signature-personal .member-tier-card[data-tier="platinum"] { background:linear-gradient(125deg,#394248 0%,#515b62 56%,#5f6970 100%); }
-.signature-personal .member-tier-card::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; background:repeating-radial-gradient(ellipse at 113% -25%,transparent 0 12px,currentColor 13px,transparent 14px 22px); opacity:.055; }
+.signature-personal .member-tier-card::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; background:repeating-radial-gradient(ellipse at 113% -25%,transparent 0 23px,currentColor 24px,transparent 25px 39px); opacity:.022; }
 .signature-personal .member-tier-card h2 { margin:12px 0 16px; font-size:clamp(32px,4vw,40px); }
 .signature-personal .member-tier-bottom { padding-top:12px; }
 .member-id-trigger { display:flex; align-items:center; gap:9px; min-height:44px; width:100%; margin-top:14px; padding:10px 12px; border:1px solid var(--member-line); border-radius:12px; background:#ffffff18; color:var(--member-ink); text-align:left; font-size:12px; font-weight:650; }
@@ -29,8 +29,57 @@
 .signature-personal .account-secondary .account-rows button { min-height:52px; }
 #personal-preferences { scroll-margin-top:180px; }
 #personal-preferences:focus { outline:2px solid var(--forest); outline-offset:3px; }
-.personal-signout { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:48px; border:1px solid var(--border); background:var(--surface); color:var(--sale); border-radius:var(--radius-card); font-size:13px; font-weight:650; margin-top:16px; }
+.personal-signout { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:48px; border:1px solid var(--border); background:var(--surface); color:var(--sale); border-radius:var(--radius-card); font-size:13px; font-weight:650; margin-top:0; }
 .signature-personal .account-footer { margin-top:20px; }
-@media(min-width:768px){.signature-personal{padding-top:28px}.signature-personal .account-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.signature-personal .member-tier-card{padding:24px}.signature-personal .personal-quick-access{padding:20px 16px 14px}.personal-signout{width:auto;min-width:180px;margin-left:auto}.personal-test-label{margin-bottom:20px}}
+@media(min-width:768px){.signature-personal{padding-top:28px}.signature-personal .account-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.signature-personal .member-tier-card{padding:24px}.signature-personal .personal-quick-access{padding:20px 16px 14px}.personal-signout{width:100%;margin:0}.personal-test-label{margin-bottom:20px}}
 @media(max-width:340px){.signature-personal .member-tier-card{padding:16px}.signature-personal .account-shortcut-icon{width:44px;height:44px}.signature-personal .account-shortcuts button{font-size:10px}}
 @media(hover:hover) and (pointer:fine){.member-id-trigger:hover{background:#ffffff30}.personal-edit:hover{text-decoration:underline}.personal-signout:hover{background:var(--canvas)}}
+
+/* V1.5.6 — desktop navigation adapts independently of mobile and tablet. */
+.personal-sidebar-intro,.personal-desktop-intro { display:none; }
+#account-overview { scroll-margin-top:190px; }
+#account-overview:focus-visible { outline:2px solid var(--forest); outline-offset:5px; border-radius:var(--radius-card); }
+@media(min-width:768px) and (max-width:1023px) {
+  .signature-personal .account-layout { grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); align-items:start; }
+  .signature-personal .account-secondary .account-card { padding-inline:18px; }
+  .signature-personal .account-shortcuts button { font-size:12px; }
+}
+@media(min-width:1024px) {
+  .signature-personal { max-width:1200px; padding:32px 32px 48px; }
+  .signature-personal .personal-heading { margin-bottom:6px; }
+  .signature-personal .personal-settings { display:none; }
+  .signature-personal .personal-test-label { margin-bottom:24px; }
+  .signature-personal .account-layout { grid-template-columns:minmax(248px, .30fr) minmax(0,.70fr); gap:28px; align-items:start; }
+  .signature-personal .account-primary { grid-column:2; grid-row:1; gap:20px; }
+  .signature-personal .account-primary > .account-welcome { display:none; }
+  .personal-desktop-intro { display:block; padding:2px 0; }
+  .personal-desktop-intro h2 { margin:0 0 5px; font-size:24px; font-weight:700; letter-spacing:-.035em; color:var(--forest); }
+  .personal-desktop-intro p { margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
+  .signature-personal .personal-sidebar { grid-column:1; grid-row:1; display:grid; gap:0; background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:16px; }
+  .personal-sidebar-intro { display:block; }
+  .personal-sidebar-identity { display:flex; align-items:center; gap:11px; min-width:0; padding:4px 2px 18px; border-bottom:1px solid var(--border); }
+  .signature-personal .personal-sidebar-identity .account-avatar { width:44px; height:44px; flex:0 0 44px; align-self:center; }
+  .personal-sidebar-identity > div:last-child { min-width:0; }
+  .personal-sidebar-identity strong { font-size:14px; color:var(--ink); line-height:1.4; }
+  .personal-sidebar-identity p { font-size:11px; color:var(--muted); overflow-wrap:anywhere; margin:4px 0 0; line-height:1.5; }
+  .personal-sidebar-intro nav { padding:12px 0 4px; }
+  .personal-overview-link { display:flex; gap:11px; align-items:center; min-height:44px; padding:8px 10px; border-radius:10px; color:var(--forest); background:#edf2e8; font-size:13px; font-weight:700; text-decoration:none; }
+  .personal-overview-link svg { flex-shrink:0; }
+  .signature-personal .personal-sidebar .account-card { border:0; border-radius:0; padding:14px 0 12px; background:transparent; }
+  .signature-personal .personal-sidebar .account-card + .account-card { border-top:1px solid var(--border); }
+  .signature-personal .personal-sidebar .account-card h2 { font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 6px 10px; }
+  .signature-personal .personal-sidebar .account-rows button { border:0; border-radius:10px; padding:8px 10px; min-height:46px; gap:9px; font-size:13px; }
+  .signature-personal .personal-sidebar .account-row-icon { flex-basis:22px; }
+  .signature-personal .personal-sidebar .account-row-icon svg { width:20px; height:20px; }
+  .signature-personal .personal-sidebar .account-rows button > svg { width:14px; height:14px; }
+  .signature-personal .personal-sidebar .personal-signout { margin:4px 0 0; border:0; border-top:1px solid var(--border); border-radius:0; padding:12px 10px 2px; justify-content:flex-start; min-width:0; min-height:50px; }
+  .signature-personal .member-tier-card { padding:26px; }
+  .signature-personal .member-tier-card h2 { font-size:40px; margin-bottom:18px; }
+  .signature-personal .personal-quick-access { padding:22px 20px 18px; }
+  .signature-personal .personal-quick-access h2 { font-size:16px; margin-bottom:16px; }
+  .signature-personal .account-shortcuts { gap:12px 8px; }
+  .signature-personal .account-shortcuts button { font-size:13px; min-height:90px; gap:9px; padding:7px 4px; }
+  .signature-personal .account-shortcut-icon { width:54px; height:54px; }
+  .signature-personal .account-shortcut-icon svg { width:26px; height:26px; }
+}
+@media(min-width:1440px) { .signature-personal { padding-inline:40px; } .signature-personal .account-layout { gap:32px; } }

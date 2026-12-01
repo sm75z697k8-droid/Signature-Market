@@ -83,11 +83,12 @@ export function AccountPage() {
         <div className="member-tier-switch" role="group" aria-label="Preview membership tier">{membershipTiers.map(value => <button key={value} type="button" aria-pressed={tier === value} onClick={() => selectTier(value)}>{tierNames[value]}</button>)}</div>
       </section>}
       <div className="account-layout">
-        <div className="account-primary">
+        <div className="account-primary" id={isMemberPreview ? "account-overview" : undefined} tabIndex={isMemberPreview ? -1 : undefined}>
           <section className="account-welcome" aria-labelledby="account-welcome-title">
             <div className="account-avatar"><Icon name="account" size={30}/></div>
             <div className="personal-identity"><h2 id="account-welcome-title">{isDemoSession ? `Hello, ${demoMember.name}!` : isMemberPreview ? "Hello, Member" : "Hello, welcome!"}</h2><p>{isDemoSession ? demoMember.email : isMemberPreview ? "Illustrative member profile" : "Your everyday wellness journey."}</p>{isMemberPreview && <button type="button" className="personal-edit" onClick={() => show(account[0])}>Edit profile <Icon name="next" size={14}/></button>}</div>
           </section>
+          {isMemberPreview && <div className="personal-desktop-intro"><h2>{isDemoSession ? `Hello, ${demoMember.name}!` : "Hello, Member"}</h2><p>Your membership and shopping, all in one place.</p></div>}
           {isMemberPreview ? <>
             <MembershipCard tier={tier} onBenefits={() => setNotice('Tier benefits and qualification requirements have not yet been verified.')} creditHref={isDemoSession ? '?view=credit' : memberPreviewHref(tier, 'credit')}>
               <DigitalMembershipCard tier={tier}/>
@@ -105,7 +106,8 @@ export function AccountPage() {
             <div className="account-shortcuts">{(isMemberPreview ? quickAccess : shopping).map(item => <button type="button" key={item.label} onClick={() => show(item)}><span className="account-shortcut-icon"><Icon name={item.icon} size={23}/></span><span>{item.label}</span></button>)}</div>
           </section>
         </div>
-        <div className="account-secondary">
+        <div className={isMemberPreview ? "account-secondary personal-sidebar" : "account-secondary"}>
+          {isMemberPreview && <div className="personal-sidebar-intro"><div className="personal-sidebar-identity"><div className="account-avatar"><Icon name="account" size={24}/></div><div><strong>{isDemoSession ? demoMember.name : 'Member preview'}</strong><p>{isDemoSession ? demoMember.email : 'Illustrative member profile'}</p></div></div><nav aria-label="Account overview"><a href="#account-overview" className="personal-overview-link" aria-current="page"><Icon name="all" size={20}/><span>Overview</span></a></nav></div>}
           <section className="account-card" id={isMemberPreview ? "personal-preferences" : undefined} tabIndex={isMemberPreview ? -1 : undefined} aria-labelledby="settings-title">
             <h2 id="settings-title">{isMemberPreview ? "Preferences" : "Account"}</h2>
             <div className="account-rows">{(isMemberPreview ? preferences : account).map(item => <button type="button" key={item.label} onClick={() => show(item)}><span className="account-row-icon"><Icon name={item.icon} size={21}/></span><span>{item.label}</span><Icon name="next" size={16}/></button>)}</div>
@@ -114,10 +116,10 @@ export function AccountPage() {
             <h2 id="account-support-title">Support</h2>
             <div className="account-rows">{support.map(item => <button type="button" key={item.label} onClick={() => show(item)}><span className="account-row-icon"><Icon name={item.icon} size={21}/></span><span>{item.label}</span><Icon name="next" size={16}/></button>)}</div>
           </section>
+          {isDemoSession && <button type="button" className="personal-signout" onClick={signOut}><Icon name="logout" size={20}/> Sign out</button>}
         </div>
       </div>
-      {isDemoSession && <button type="button" className="personal-signout" onClick={signOut}><Icon name="logout" size={20}/> Sign out</button>}
-      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.5</span></p>
+      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.6</span></p>
       {notice && <div className="account-notice" role="region" aria-label="Feature availability"><p role="status">{notice}</p><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><Icon name="close" size={20}/></button></div>}
     </main>
   );

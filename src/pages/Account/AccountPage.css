@@ -68,3 +68,6 @@
 .member-tier-switch button[aria-pressed="true"] { background:var(--surface); border-color:var(--border); color:var(--forest); }
 .member-preview-link { display:flex; min-height:44px; gap:8px; align-items:center; justify-content:center; font-size:12px; font-weight:650; color:var(--forest); text-decoration:none; }
 @media(max-width:340px) { .member-benefits { padding-inline:8px; } .member-credit strong { font-size:20px; } }
+
+.member-credit { text-decoration:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.member-tier-card .member-credit:focus-visible { outline-color:var(--member-ink); }

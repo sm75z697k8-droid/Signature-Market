@@ -5,6 +5,8 @@ import { MembershipCard } from './MembershipCard';
 import { DigitalMembershipCard } from './DigitalMembershipCard';
 import { membershipTiers, tierNames } from './membershipTiers';
 import type { MembershipTier } from './membershipTiers';
+import { StoreCreditPage } from './StoreCreditPage';
+import { memberPreviewHref, previewTier } from './storeCredit';
 import './AccountPage.css';
 
 type AccountItem = { label: string; icon: IconName; detail: string };
@@ -41,11 +43,17 @@ const support: AccountItem[] = [
 
 export function AccountPage() {
   // Development-only view, not an authenticated session or an entitlement.
-  const isMemberPreview = new URLSearchParams(window.location.search).get('preview') === 'member';
-  const [tier, setTier] = useState<MembershipTier>('blue');
+  const params = new URLSearchParams(window.location.search);
+  const isMemberPreview = params.get('preview') === 'member';
+  const [tier, setTier] = useState<MembershipTier>(() => previewTier(params.get('tier')));
   const [notice, setNotice] = useState<string | null>(null);
   const show = (item: AccountItem) => setNotice(item.detail);
   const signIn = () => setNotice('Sign-in and registration are not available yet. No account or personal information is collected in this preview.');
+  function selectTier(value: MembershipTier) {
+    setTier(value);
+    window.history.replaceState(window.history.state, '', memberPreviewHref(value));
+  }
+  if (isMemberPreview && params.get('view') === 'credit') return <StoreCreditPage tier={tier}/>;
   return (
     <main id="main" className="account-page">
       <a href="../" className="account-back"><Icon name="back" size={18}/> Continue shopping</a>
@@ -55,7 +63,7 @@ export function AccountPage() {
       </div>
       {isMemberPreview && <section className="member-preview-controls" aria-label="Development membership preview">
         <div className="member-preview-heading"><div><strong>Membership design preview</strong><p>No signed-in account. All balances and membership identifiers are unavailable.</p></div><a href="./">Exit preview</a></div>
-        <div className="member-tier-switch" role="group" aria-label="Preview membership tier">{membershipTiers.map(value => <button key={value} type="button" aria-pressed={tier === value} onClick={() => setTier(value)}>{tierNames[value]}</button>)}</div>
+        <div className="member-tier-switch" role="group" aria-label="Preview membership tier">{membershipTiers.map(value => <button key={value} type="button" aria-pressed={tier === value} onClick={() => selectTier(value)}>{tierNames[value]}</button>)}</div>
       </section>}
       <div className="account-layout">
         <div className="account-primary">
@@ -64,7 +72,7 @@ export function AccountPage() {
             <div><h2 id="account-welcome-title">{isMemberPreview ? "Hello, Member" : "Hello, welcome!"}</h2><p>{isMemberPreview ? "Illustrative member profile" : "Your everyday wellness journey."}</p></div>
           </section>
           {isMemberPreview ? <>
-            <MembershipCard tier={tier} onBenefits={() => setNotice('Tier benefits and qualification requirements have not yet been verified.')} onCredit={() => setNotice('Store credit balance and transaction history require an authorised account service.')}/>
+            <MembershipCard tier={tier} onBenefits={() => setNotice('Tier benefits and qualification requirements have not yet been verified.')} creditHref={memberPreviewHref(tier, 'credit')}/>
             <DigitalMembershipCard tier={tier}/>
             <section className="account-card shopping-card" aria-labelledby="benefits-title"><h2 id="benefits-title">Your benefits</h2><div className="account-shortcuts">{memberBenefits.map(item => <button type="button" key={item.label} onClick={() => show(item)}><span className="account-shortcut-icon"><Icon name={item.icon} size={23}/></span><span>{item.label}</span></button>)}</div></section>
           </> : <section className="membership-card" aria-labelledby="membership-title">
@@ -91,7 +99,7 @@ export function AccountPage() {
           </section>
         </div>
       </div>
-      <p className="account-footer">Everyday wellness, beautifully simple.<span>Development preview · V1.5.2</span></p>
+      <p className="account-footer">Everyday wellness, beautifully simple.<span>Development preview · V1.5.3</span></p>
       {notice && <div className="account-notice" role="region" aria-label="Feature availability"><p role="status">{notice}</p><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><Icon name="close" size={20}/></button></div>}
     </main>
   );

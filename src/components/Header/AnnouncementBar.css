@@ -1,0 +1,14 @@
+/* All messages share a grid cell so rotation never changes the header height. */
+.announcement .announcement-messages { display: grid; min-width: 0; }
+.announcement-message { grid-area: 1 / 1; display: grid; place-items: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 260ms ease, visibility 0s linear 260ms; overflow-wrap: anywhere; }
+.announcement-message.is-current { opacity: 1; visibility: inherit; pointer-events: auto; transition: opacity 260ms ease, visibility 0s; }
+.announcement-message a { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.announcement-arrow { flex-shrink: 0; }
+.announcement.announcement-multiple { gap: 4px; padding-block: 0; }
+.announcement-multiple .announcement-messages { flex: 1; padding-block: 5px; }
+.announcement-controls { display: flex; align-items: center; flex-shrink: 0; }
+.announcement-controls button { display: grid; place-items: center; width: 44px; min-height: 44px; border: 0; border-radius: 8px; color: inherit; background: transparent; font-size: 16px; line-height: 1; }
+.announcement-next-arrow { font-size: 25px; line-height: 1; }
+.announcement a:focus-visible, .announcement button:focus-visible { outline-color: var(--surface); outline-offset: -3px; }
+.site-header:not([data-mode="top"]) .announcement-message, .site-header:not([data-mode="top"]) .announcement-controls { visibility: hidden; pointer-events: none; }
+@media (hover: hover) { .announcement-controls button:hover { background: rgba(255,255,255,.12); } }

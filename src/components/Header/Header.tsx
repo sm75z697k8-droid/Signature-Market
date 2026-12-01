@@ -5,6 +5,9 @@ import { NavigationDrawer } from '../Navigation/NavigationDrawer';
 import type { NavigationChoice } from '../Navigation/NavigationDrawer';
 import { useSmartHeader } from './useSmartHeader';
 import { DesktopNavigation } from './DesktopNavigation';
+import { AnnouncementBar } from './AnnouncementBar';
+import { announcements as defaultAnnouncements } from '../../config/announcements';
+import type { Announcement } from '../../config/announcements';
 import './Header.css';
 
 type Action = 'account' | 'bag' | 'search';
@@ -14,7 +17,7 @@ const messages: Record<Action, string> = {
   search: 'Product search will be available in Phase 9.',
 };
 
-export function Header({ cartCount = 0, announcement = 'Everyday wellness, beautifully simple.' }: { cartCount?: number; announcement?: string }) {
+export function Header({ cartCount = 0, announcement, announcements = defaultAnnouncements }: { cartCount?: number; announcement?: string; announcements?: readonly Announcement[] }) {
   const [notice, setNotice] = useState<Action | null>(null);
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -51,9 +54,7 @@ export function Header({ cartCount = 0, announcement = 'Everyday wellness, beaut
   return (
     <header ref={headerRef} className="site-header" data-mode={displayMode}>
       <div className="header-stack" onFocusCapture={expand}>
-      <div className="announcement">
-        <span>{announcement}</span>
-      </div>
+      <AnnouncementBar messages={announcement === undefined ? announcements : [{ id: 'custom', message: announcement }]} visible={displayMode === 'top' && !menuOpen}/>
       <div className="header-surface">
         <div className="header-inner">
           <button type="button" className="header-action menu-action" aria-label="Shopping menu" aria-expanded={menuOpen} aria-haspopup="dialog" aria-controls="shopping-navigation" onClick={openShoppingMenu}>

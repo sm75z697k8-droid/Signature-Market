@@ -1,0 +1,25 @@
+/* Desktop shopping shortcuts; mobile and tablet keep the existing drawer. */
+.desktop-navigation { display: none; }
+@media (min-width: 1024px) {
+  .desktop-navigation { display: block; border-top: 1px solid var(--border); background: var(--surface); }
+  .desktop-navigation-inner { display: flex; align-items: center; gap: 12px; max-width: var(--page-width); margin-inline: auto; padding: 4px max(32px, env(safe-area-inset-right, 0px)) 4px max(32px, env(safe-area-inset-left, 0px)); min-width: 0; }
+  .desktop-nav-all, .desktop-nav-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 9px; white-space: nowrap; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font-size: 12px; line-height: 1.4; font-weight: 600; transition: background var(--motion), color var(--motion); }
+  .desktop-nav-all { flex-shrink: 0; color: var(--forest); padding-inline: 12px; background: #EDF2E8; font-weight: 700; }
+  .desktop-nav-all[aria-expanded="true"] { background: var(--botanical); }
+  .desktop-nav-chevron { display: block; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin: -3px 2px 0 1px; }
+  .desktop-nav-divider { height: 24px; width: 1px; flex-shrink: 0; background: var(--border); }
+  .desktop-nav-categories { display: flex; align-items: center; justify-content: space-between; gap: 0; flex: 1; min-width: 0; }
+  .desktop-nav-discovery { display: flex; align-items: center; gap: 2px; flex-shrink: 0; margin-left: auto; }
+  .desktop-nav-offers { color: var(--sale); }
+  .desktop-nav-plant-origins, .desktop-nav-gifts { display: none; }
+}
+@media (min-width: 1280px) {
+  .desktop-navigation-inner { gap: 16px; }
+  .desktop-nav-link { font-size: 13px; padding-inline: 10px; }
+  .desktop-nav-plant-origins, .desktop-nav-gifts { display: inline-flex; }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .desktop-nav-link:hover { background: var(--canvas); color: var(--forest); }
+  .desktop-nav-all:hover { background: var(--botanical); }
+  .desktop-nav-offers:hover { background: #FAF0ED; color: var(--sale); }
+}

@@ -4,6 +4,7 @@ import logo from '../../assets/logo.png';
 import { NavigationDrawer } from '../Navigation/NavigationDrawer';
 import type { NavigationChoice } from '../Navigation/NavigationDrawer';
 import { useSmartHeader } from './useSmartHeader';
+import { DesktopNavigation } from './DesktopNavigation';
 import './Header.css';
 
 type Action = 'account' | 'bag' | 'search';
@@ -35,6 +36,11 @@ export function Header({ cartCount = 0, announcement = 'Everyday wellness, beaut
     setSelection(null);
     setNotice(current => current === action ? null : action);
   };
+  function openShoppingMenu() {
+    setNotice(null);
+    setSelection(null);
+    setMenuOpen(true);
+  }
   function selectNavigation(choice: NavigationChoice) {
     setNotice(null);
     setSelection(choice);
@@ -50,7 +56,7 @@ export function Header({ cartCount = 0, announcement = 'Everyday wellness, beaut
       </div>
       <div className="header-surface">
         <div className="header-inner">
-          <button type="button" className="header-action menu-action" aria-label="Shopping menu" aria-expanded={menuOpen} aria-haspopup="dialog" aria-controls="shopping-navigation" onClick={() => { setNotice(null); setSelection(null); setMenuOpen(true); }}>
+          <button type="button" className="header-action menu-action" aria-label="Shopping menu" aria-expanded={menuOpen} aria-haspopup="dialog" aria-controls="shopping-navigation" onClick={openShoppingMenu}>
             <Icon name="menu" size={22} />
           </button>
 
@@ -75,6 +81,7 @@ export function Header({ cartCount = 0, announcement = 'Everyday wellness, beaut
             {query && <button type="button" className="search-clear" aria-label="Clear search" onClick={() => { setQuery(''); inputRef.current?.focus(); }}>×</button>}
           </form>
         </div>
+        <DesktopNavigation menuOpen={menuOpen} onOpenMenu={openShoppingMenu} onSelect={selectNavigation}/>
         <div id="header-notice" className="header-notice" hidden={!notice && !selection}>
           <p role="status">{notice ? messages[notice] : selectionMessage}</p>
           <button type="button" onClick={() => { setNotice(null); setSelection(null); }}>Dismiss</button>

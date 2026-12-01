@@ -17,61 +17,85 @@ export function NavigationDrawer({ open, onClose, onSelect }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
-  const [closing, setClosing] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
-  const closeTimer = useRef<number | null>(null);
+  const releaseScroll = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    const panel = dialog?.querySelector<HTMLElement>('.drawer-panel');
+    if (!dialog || !panel) return;
+
     if (open) {
-      if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-      setClosing(false);
       if (!dialog.open) {
         opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        const y = window.scrollY;
+        const body = document.body;
+        const old = { position: body.style.position, top: body.style.top, width: body.style.width, overflow: body.style.overflow };
+        body.style.position = 'fixed';
+        body.style.top = `-${y}px`;
+        body.style.width = '100%';
+        body.style.overflow = 'hidden';
+        releaseScroll.current = () => {
+          Object.assign(body.style, old);
+          window.scrollTo(0, y);
+        };
         dialog.showModal();
+        // Establish the starting position before enabling the transition.
+        panel.getBoundingClientRect();
         closeRef.current?.focus({ preventScroll: true });
       }
-    } else if (dialog.open) {
-      setClosing(true);
-      const finish = () => {
-        dialog.close();
-        setClosing(false);
-        setExpanded(null);
-        opener.current?.focus({ preventScroll: true });
-        closeTimer.current = null;
-      };
-      closeTimer.current = window.setTimeout(finish, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 330);
+      dialog.classList.add('is-visible');
+      return;
     }
+
+    if (!dialog.open) return;
+    let finished = false;
+    let fallback: number | undefined;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      if (fallback !== undefined) window.clearTimeout(fallback);
+      panel.removeEventListener('transitionend', onTransitionEnd);
+      dialog.close();
+      releaseScroll.current?.();
+      releaseScroll.current = null;
+      setExpanded(null);
+      opener.current?.focus({ preventScroll: true });
+    };
+    const onTransitionEnd = (event: TransitionEvent) => {
+      if (event.target === panel && event.propertyName === 'transform') finish();
+    };
+    panel.addEventListener('transitionend', onTransitionEnd);
+    dialog.classList.remove('is-visible');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+    else fallback = window.setTimeout(finish, 450);
+
     return () => {
-      if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
-      closeTimer.current = null;
+      if (fallback !== undefined) window.clearTimeout(fallback);
+      panel.removeEventListener('transitionend', onTransitionEnd);
     };
   }, [open]);
 
   useEffect(() => {
-    if (!open && !closing) return;
-    const y = window.scrollY;
-    const body = document.body;
-    const old = { position: body.style.position, top: body.style.top, width: body.style.width, overflow: body.style.overflow };
-    body.style.position = 'fixed';
-    body.style.top = `-${y}px`;
-    body.style.width = '100%';
-    body.style.overflow = 'hidden';
+    const dialog = dialogRef.current;
     return () => {
-      Object.assign(body.style, old);
-      window.scrollTo(0, y);
+      if (dialog?.open) {
+        dialog.classList.remove('is-visible');
+        dialog.close();
+      }
+      releaseScroll.current?.();
+      releaseScroll.current = null;
     };
-  }, [open || closing]);
+  }, []);
 
   function select(label: string, kind: NavigationChoice['kind'] = 'shop') {
+    if (!open) return;
     onSelect({ label, kind });
     onClose();
   }
 
   return (
-    <dialog ref={dialogRef} id="shopping-navigation" className={`navigation-drawer${closing ? ' is-closing' : ''}`} aria-labelledby="navigation-title"
+    <dialog ref={dialogRef} id="shopping-navigation" className="navigation-drawer" aria-labelledby="navigation-title"
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
       <div className="drawer-panel">

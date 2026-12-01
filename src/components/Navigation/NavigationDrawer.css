@@ -12,8 +12,20 @@
   color: var(--ink);
   overflow: hidden;
 }
-.navigation-drawer::backdrop { background: rgba(20, 32, 23, .45); animation: drawer-fade-in 320ms ease both; }
-.navigation-drawer.is-closing::backdrop { animation: drawer-fade-out 320ms ease both; }
+.navigation-drawer::backdrop { background: transparent; }
+/* The dialog itself supplies the scrim so its fade follows the same state as the panel. */
+.navigation-drawer {
+  --drawer-open-time: 420ms;
+  --drawer-close-time: 340ms;
+  --drawer-open-ease: cubic-bezier(.55, 0, .28, 1);
+  --drawer-close-ease: cubic-bezier(.15, .65, .35, 1);
+  background: rgba(20, 32, 23, 0);
+  transition: background-color var(--drawer-close-time) var(--drawer-close-ease);
+}
+.navigation-drawer.is-visible {
+  background-color: rgba(20, 32, 23, .45);
+  transition: background-color var(--drawer-open-time) var(--drawer-open-ease);
+}
 .drawer-panel {
   width: min(88%, 380px);
   height: 100%;
@@ -22,13 +34,15 @@
   flex-direction: column;
   box-shadow: 8px 0 32px rgba(22, 34, 25, .12);
   padding-top: env(safe-area-inset-top, 0px);
-  animation: drawer-enter 320ms cubic-bezier(.22,.75,.25,1) both;
+  transform: translate3d(-100%, 0, 0);
+  transition: transform var(--drawer-close-time) var(--drawer-close-ease);
+  pointer-events: none;
 }
-.navigation-drawer.is-closing .drawer-panel { animation: drawer-exit 320ms cubic-bezier(.55,.05,.8,.45) both; }
-@keyframes drawer-enter { from { transform: translateX(-100%); } to { transform: translateX(0); } }
-@keyframes drawer-exit { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-@keyframes drawer-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes drawer-fade-out { from { opacity: 1; } to { opacity: 0; } }
+.navigation-drawer.is-visible .drawer-panel {
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--drawer-open-time) var(--drawer-open-ease);
+  pointer-events: auto;
+}
 .drawer-heading {
   display: flex;
   align-items: center;
@@ -72,7 +86,7 @@
 .drawer-support { border: 0; }
 .drawer-footer { margin: 8px 8px 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 @media (hover:hover) { .drawer-row:hover,.drawer-subcategories button:hover { background: var(--canvas); color: var(--forest); } .drawer-close:hover,.drawer-welcome:hover { background: var(--botanical); } }
-@media (prefers-reduced-motion: reduce) { .navigation-drawer::backdrop,.navigation-drawer.is-closing::backdrop { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .navigation-drawer, .navigation-drawer.is-visible, .drawer-panel, .navigation-drawer.is-visible .drawer-panel { transition: none; } }
 
 /* V1.4: consistent icon rail, unchanged row height */
 .drawer-row { justify-content: flex-start; gap: 11px; }

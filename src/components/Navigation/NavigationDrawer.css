@@ -16,8 +16,8 @@
 /* The dialog itself supplies the scrim so its fade follows the same state as the panel. */
 .navigation-drawer {
   /* Symmetric motion: opening and closing retrace the same easing curve. */
-  --drawer-motion-time: 850ms;
-  --drawer-motion-ease: cubic-bezier(.55, 0, .45, 1);
+  --drawer-motion-time: 520ms;
+  --drawer-motion-ease: cubic-bezier(.42, 0, .58, 1);
   background: rgba(20, 32, 23, 0);
   transition: background-color var(--drawer-motion-time) var(--drawer-motion-ease);
 }

@@ -7,6 +7,8 @@ import { membershipTiers, tierNames } from './membershipTiers';
 import type { MembershipTier } from './membershipTiers';
 import { StoreCreditPage } from './StoreCreditPage';
 import { memberPreviewHref, previewTier } from './storeCredit';
+import { DemoSignIn } from './DemoSignIn';
+import { clearDemoSession, demoMember, readDemoSession, writeDemoSession } from './demoSession';
 import './AccountPage.css';
 
 type AccountItem = { label: string; icon: IconName; detail: string };
@@ -44,24 +46,37 @@ const support: AccountItem[] = [
 export function AccountPage() {
   // Development-only view, not an authenticated session or an entitlement.
   const params = new URLSearchParams(window.location.search);
-  const isMemberPreview = params.get('preview') === 'member';
-  const [tier, setTier] = useState<MembershipTier>(() => previewTier(params.get('tier')));
+  const demoTier = readDemoSession();
+  const isDemoSession = demoTier !== null;
+  const isMemberPreview = isDemoSession || params.get('preview') === 'member';
+  const [tier, setTier] = useState<MembershipTier>(() => demoTier ?? previewTier(params.get('tier')));
   const [notice, setNotice] = useState<string | null>(null);
   const show = (item: AccountItem) => setNotice(item.detail);
-  const signIn = () => setNotice('Sign-in and registration are not available yet. No account or personal information is collected in this preview.');
-  function selectTier(value: MembershipTier) {
-    setTier(value);
-    window.history.replaceState(window.history.state, '', memberPreviewHref(value));
+  const signIn = () => window.location.assign('?view=signin');
+  function signOut() {
+    if (!clearDemoSession()) { setNotice('Unable to clear the test session. Close this browser tab to end it.'); return; }
+    window.location.replace('./');
   }
-  if (isMemberPreview && params.get('view') === 'credit') return <StoreCreditPage tier={tier}/>;
+  function selectTier(value: MembershipTier) {
+    if (isDemoSession) {
+      if (!writeDemoSession(value)) { setNotice('Unable to update the test session.'); return; }
+      setTier(value);
+    } else {
+      setTier(value);
+      window.history.replaceState(window.history.state, '', memberPreviewHref(value));
+    }
+  }
+  if (!isDemoSession && params.get('view') === 'signin') return <DemoSignIn/>;
+  if (isMemberPreview && params.get('view') === 'credit') return <StoreCreditPage tier={tier} demo={isDemoSession}/>;
   return (
     <main id="main" className="account-page">
       <a href="../" className="account-back"><Icon name="back" size={18}/> Continue shopping</a>
       <div className="account-page-heading">
         <div><p className="account-eyebrow">MY SIGNATURE</p><h1>My account</h1></div>
-        <span className="account-guest">{isMemberPreview ? "Member preview" : "Guest"}</span>
+        <span className="account-guest">{isDemoSession ? "Demo member" : isMemberPreview ? "Member preview" : "Guest"}</span>
       </div>
-      {isMemberPreview && <section className="member-preview-controls" aria-label="Development membership preview">
+      {isDemoSession && <section className="demo-session-banner" aria-label="Test session"><div><strong>Test sign-in active</strong><p>Demo account only. No real membership or credit data.</p></div><button type="button" className="demo-signout" onClick={signOut}>Sign out</button></section>}
+      {isMemberPreview && !isDemoSession && <section className="member-preview-controls" aria-label="Development membership preview">
         <div className="member-preview-heading"><div><strong>Membership design preview</strong><p>No signed-in account. All balances and membership identifiers are unavailable.</p></div><a href="./">Exit preview</a></div>
         <div className="member-tier-switch" role="group" aria-label="Preview membership tier">{membershipTiers.map(value => <button key={value} type="button" aria-pressed={tier === value} onClick={() => selectTier(value)}>{tierNames[value]}</button>)}</div>
       </section>}
@@ -69,18 +84,18 @@ export function AccountPage() {
         <div className="account-primary">
           <section className="account-welcome" aria-labelledby="account-welcome-title">
             <div className="account-avatar"><Icon name="account" size={30}/></div>
-            <div><h2 id="account-welcome-title">{isMemberPreview ? "Hello, Member" : "Hello, welcome!"}</h2><p>{isMemberPreview ? "Illustrative member profile" : "Your everyday wellness journey."}</p></div>
+            <div><h2 id="account-welcome-title">{isDemoSession ? `Hello, ${demoMember.name}!` : isMemberPreview ? "Hello, Member" : "Hello, welcome!"}</h2><p>{isDemoSession ? demoMember.email : isMemberPreview ? "Illustrative member profile" : "Your everyday wellness journey."}</p></div>
           </section>
           {isMemberPreview ? <>
-            <MembershipCard tier={tier} onBenefits={() => setNotice('Tier benefits and qualification requirements have not yet been verified.')} creditHref={memberPreviewHref(tier, 'credit')}/>
+            <MembershipCard tier={tier} onBenefits={() => setNotice('Tier benefits and qualification requirements have not yet been verified.')} creditHref={isDemoSession ? '?view=credit' : memberPreviewHref(tier, 'credit')}/>
             <DigitalMembershipCard tier={tier}/>
             <section className="account-card shopping-card" aria-labelledby="benefits-title"><h2 id="benefits-title">Your benefits</h2><div className="account-shortcuts">{memberBenefits.map(item => <button type="button" key={item.label} onClick={() => show(item)}><span className="account-shortcut-icon"><Icon name={item.icon} size={23}/></span><span>{item.label}</span></button>)}</div></section>
           </> : <section className="membership-card" aria-labelledby="membership-title">
             <div className="membership-top"><p>SIGNATURE MEMBERSHIP</p><Icon name="plant" size={25}/></div>
             <h2 id="membership-title">Wellness, rewarded.</h2>
             <p className="membership-copy">Your account and membership, all in one place.</p>
-            <button className="membership-signin" type="button" onClick={signIn}>Sign in or register <Icon name="next" size={18}/></button>
-            <p className="membership-preview">Account access coming soon.</p>
+            <button className="membership-signin" type="button" onClick={signIn}>Test sign-in <Icon name="next" size={18}/></button>
+            <p className="membership-preview">Real sign-in and registration coming soon.</p>
           </section>}
           {!isMemberPreview && <a className="member-preview-link" href="?preview=member">Preview member layout <Icon name="next" size={16}/></a>}
           <section className="account-card shopping-card" aria-labelledby="shopping-title">
@@ -99,7 +114,7 @@ export function AccountPage() {
           </section>
         </div>
       </div>
-      <p className="account-footer">Everyday wellness, beautifully simple.<span>Development preview · V1.5.3</span></p>
+      <p className="account-footer">Everyday wellness, beautifully simple.<span>Development preview · V1.5.4</span></p>
       {notice && <div className="account-notice" role="region" aria-label="Feature availability"><p role="status">{notice}</p><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><Icon name="close" size={20}/></button></div>}
     </main>
   );

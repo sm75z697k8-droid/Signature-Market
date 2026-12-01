@@ -11,7 +11,7 @@ const filters = [
 ] as const;
 type Filter = typeof filters[number]['id'];
 
-export function StoreCreditPage({ tier }: { tier: MembershipTier }) {
+export function StoreCreditPage({ tier, demo = false }: { tier: MembershipTier; demo?: boolean }) {
   const [filter, setFilter] = useState<Filter>('all');
   useEffect(() => {
     const title = document.title;
@@ -22,7 +22,7 @@ export function StoreCreditPage({ tier }: { tier: MembershipTier }) {
 
   return (
     <main id="main" className="account-page credit-page">
-      <a className="account-back" href={memberPreviewHref(tier)}><Icon name="back" size={18}/> Back to my account</a>
+      <a className="account-back" href={demo ? './' : memberPreviewHref(tier)}><Icon name="back" size={18}/> Back to my account</a>
       <div className="account-page-heading">
         <div><p className="account-eyebrow">MY SIGNATURE</p><h1>Store credit</h1></div>
         <span className="account-guest">Preview</span>
@@ -59,7 +59,7 @@ export function StoreCreditPage({ tier }: { tier: MembershipTier }) {
           </div>
         </section>
       </div>
-      <p className="account-footer">Development preview · V1.5.3<span>No real balance, transactions or credit redemption is available.</span></p>
+      <p className="account-footer">Development preview · V1.5.4<span>No real balance, transactions or credit redemption is available.</span></p>
     </main>
   );
 }

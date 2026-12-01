@@ -21,16 +21,16 @@
 .header-surface { background: var(--surface); border-bottom: 1px solid var(--border); }
 .header-inner {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 88px minmax(0, 1fr) 88px;
   grid-template-areas: "menu brand actions" "search search search";
   align-items: center;
-  column-gap: 6px;
-  row-gap: 5px;
+  column-gap: 4px;
+  row-gap: 7px;
   max-width: var(--page-width);
   margin-inline: auto;
-  padding: 6px max(16px, env(safe-area-inset-right, 0px)) 9px max(16px, env(safe-area-inset-left, 0px));
+  padding: 6px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
 }
-.menu-action { grid-area: menu; }
+.menu-action { grid-area: menu; justify-self: start; }
 .brand {
   grid-area: brand;
   min-width: 0;
@@ -41,7 +41,7 @@
   text-decoration: none;
 }
 .brand img { display: block; width: min(100%, 180px); height: auto; object-fit: contain; }
-.header-actions { grid-area: actions; display: flex; gap: 0; align-items: center; }
+.header-actions { grid-area: actions; display: flex; gap: 0; align-items: center; justify-self: end; }
 .header-action {
   display: flex;
   align-items: center;
@@ -55,13 +55,13 @@
   color: var(--ink);
   border: 1px solid transparent;
   background: transparent;
-  border-radius: var(--radius-button);
+  border-radius: 14px;
   transition: background var(--motion), color var(--motion), transform var(--motion);
 }
 .header-action:active { transform: scale(.95); }
 .header-action[aria-expanded=true] { background: var(--botanical); color: var(--forest); }
 .bag-action { position: relative; isolation: isolate; color: var(--forest); background: transparent; }
-.bag-action::before { content: ''; position: absolute; z-index: -1; inset: 3px; border-radius: 12px; background: #EDF2E8; transition: background var(--motion); }
+.bag-action::before { content: ''; position: absolute; z-index: -1; inset: 3px; border-radius: 14px; background: #EDF2E8; transition: background var(--motion); }
 .bag-action[aria-expanded=true] { background: transparent; }
 .bag-action[aria-expanded=true]::before { background: var(--botanical); }
 .bag-icon { display: inline-flex; position: relative; }
@@ -91,20 +91,20 @@
   gap: 2px;
   min-width: 0;
   min-height: 44px;
-  padding: 0 8px 0 1px;
+  padding: 0 8px 0 4px;
   border: 0;
-  border-radius: var(--radius-search);
+  border-radius: 999px;
   background: #F5F6F1;
   box-shadow: inset 0 0 0 1px var(--border);
   color: var(--muted);
-  transition: border-color var(--motion), background var(--motion);
+  transition: box-shadow var(--motion), background var(--motion);
 }
 .search-field:focus-within { background: var(--surface); box-shadow: inset 0 0 0 1px var(--forest); outline: 2px solid var(--forest); outline-offset: 2px; }
-.search-trigger, .search-clear { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; background: transparent; color: var(--muted); border-radius: 10px; }
+.search-trigger, .search-clear { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; background: transparent; color: var(--muted); border-radius: 999px; }
 .search-clear { font-size: 23px; }
 .search-field input { width: 100%; min-width: 0; height: 44px; border: 0; padding: 0; background: transparent; color: var(--ink); font-size: 16px; outline: none; }
 .search-field input:focus-visible { outline: none; }
-.search-field input::placeholder { color: var(--muted); opacity: 1; }
+.search-field input::placeholder { color: var(--muted); opacity: 1; text-overflow: ellipsis; }
 .search-field input::-webkit-search-cancel-button { appearance: none; }
 .header-notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: var(--page-width); margin-inline: auto; padding: 8px 16px; background: var(--botanical); color: var(--forest); font-size: 13px; }
 .header-notice[hidden] { display: none; }
@@ -132,6 +132,7 @@
   .bag-action::before { inset: 0; }
 }
 @media (max-width: 340px) {
-  .header-inner { column-gap: 2px; padding-inline: 10px; }
+  /* Keep the wordmark legible on very narrow screens and preserve touch targets. */
+  .header-inner { grid-template-columns: 44px minmax(0, 1fr) 88px; column-gap: 2px; padding-inline: max(10px, env(safe-area-inset-left, 0px)) max(10px, env(safe-area-inset-right, 0px)); }
   .header-actions { gap: 0; }
 }

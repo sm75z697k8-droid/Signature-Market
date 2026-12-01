@@ -1,8 +1,11 @@
 import { Header } from './components/Header/Header';
+import { AccountPage } from './pages/Account/AccountPage';
 
 export default function App(){
+  const accountPage = /(?:^|\/)account(?:\/index\.html|\/)?$/.test(window.location.pathname);
+  if (accountPage) return <><a className="skip-link" href="#main">Skip to content</a><Header accountPage/><AccountPage/></>;
   return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main" className="preview">
-    <p className="preview-label">DEVELOPMENT PREVIEW · V1.4.12</p>
+    <p className="preview-label">DEVELOPMENT PREVIEW · V1.5</p>
     <h1>Header & navigation preview</h1>
     <p>Explore the shopping menu, desktop category shortcuts or smart scrolling header.</p>
     <section className="scroll-preview" aria-label="Development scroll test">

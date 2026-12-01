@@ -10,21 +10,20 @@ import { announcements as defaultAnnouncements } from '../../config/announcement
 import type { Announcement } from '../../config/announcements';
 import './Header.css';
 
-type Action = 'account' | 'bag' | 'search';
+type Action = 'bag' | 'search';
 const messages: Record<Action, string> = {
-  account: 'Customer accounts will be available in Phase 12.',
   bag: 'Your bag is empty. Shopping bag functionality arrives in Phase 10.',
   search: 'Product search will be available in Phase 9.',
 };
 
-export function Header({ cartCount = 0, announcement, announcements = defaultAnnouncements }: { cartCount?: number; announcement?: string; announcements?: readonly Announcement[] }) {
+export function Header({ cartCount = 0, announcement, announcements = defaultAnnouncements, accountPage = false }: { cartCount?: number; announcement?: string; announcements?: readonly Announcement[]; accountPage?: boolean }) {
   const [notice, setNotice] = useState<Action | null>(null);
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [selection, setSelection] = useState<NavigationChoice | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { headerRef, mode, expand } = useSmartHeader();
-  const displayMode = mode === 'top' ? 'top' : (menuOpen || notice === 'account' || selection ? 'expanded' : mode);
+  const displayMode = mode === 'top' ? 'top' : (menuOpen || selection ? 'expanded' : mode);
 
   useEffect(() => {
     if (!notice && !selection) return;
@@ -45,10 +44,11 @@ export function Header({ cartCount = 0, announcement, announcements = defaultAnn
     setMenuOpen(true);
   }
   function selectNavigation(choice: NavigationChoice) {
+    if (choice.kind === 'account') { window.location.assign(accountPage ? './' : 'account/'); return; }
     setNotice(null);
     setSelection(choice);
   }
-  const selectionMessage = selection ? (selection.kind === 'shop' ? `${selection.label} — catalogue coming in Phase 7.` : selection.kind === 'account' ? messages.account : `${selection.label} is not available in this development preview yet.`) : '';
+  const selectionMessage = selection ? (selection.kind === 'shop' ? `${selection.label} — catalogue coming in Phase 7.` : `${selection.label} is not available in this development preview yet.`) : '';
   const count = Number.isFinite(cartCount) ? Math.max(0, Math.floor(cartCount)) : 0;
 
   return (
@@ -61,15 +61,15 @@ export function Header({ cartCount = 0, announcement, announcements = defaultAnn
             <Icon name="menu" size={24} strokeWidth={1.9} />
           </button>
 
-          <a className="brand" href="./" aria-label="Signature Market home">
+          <a className="brand" href={accountPage ? "../" : "./"} aria-label="Signature Market home">
             <img src={logo} width="660" height="94" alt="Signature Market" fetchPriority="high" />
           </a>
 
           <div className="header-actions">
-            <button type="button" className="header-action account-action" aria-label="My account" aria-expanded={notice === 'account'} aria-controls="header-notice" onClick={() => toggle('account')}>
+            <a className="header-action account-action" href={accountPage ? "./" : "account/"} aria-label="My account" aria-current={accountPage ? "page" : undefined}>
               <Icon name="account" size={23} strokeWidth={1.9} />
               <span className="action-label">Account</span>
-            </button>
+            </a>
             <button type="button" className="header-action bag-action" aria-label={`Shopping bag, ${count} items`} aria-expanded={notice === 'bag'} aria-controls="header-notice" onClick={() => toggle('bag')}>
               <span className="bag-icon"><Icon name="bag" size={22}/>{count > 0 && <span className="bag-count" aria-hidden="true">{count > 99 ? '99+' : count}</span>}</span>
               <span className="action-label">Bag</span>

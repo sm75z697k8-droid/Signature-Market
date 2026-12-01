@@ -230,3 +230,6 @@
   transition-duration: 120ms;
 }
 /* The input's focus border and the global keyboard focus-visible outline stay intact. */
+
+.account-action { text-decoration:none; }
+.account-action[aria-current=page] { color:var(--forest); }

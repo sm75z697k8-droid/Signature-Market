@@ -38,13 +38,18 @@ export function useSmartHeader() {
         if (y <= TOP_THRESHOLD) setMode('top');
         return;
       }
+      // Preserve the current geometry while typing, clearing, or using the search submit button.
+      if (header.querySelector('.search-field:focus-within')) {
+        anchor = y;
+        return;
+      }
       if (y <= TOP_THRESHOLD) {
         setMode('top');
         anchor = y;
         return;
       }
       // Keep focused shopping controls stable, including keyboard navigation.
-      if (header.querySelector('.header-stack :focus-visible, .search-field:focus-within')) {
+      if (header.querySelector('.header-stack :focus-visible')) {
         setMode('expanded');
         anchor = y;
         return;

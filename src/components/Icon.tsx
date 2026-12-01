@@ -1,6 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Menu01Icon, SearchIcon, User02Icon, ShoppingBag01Icon, GridViewIcon, FireIcon, SparklesIcon, DiscountTag01Icon, OrganicFoodIcon, CookieIcon, Apple01Icon, Bread01Icon, Coffee01Icon, Leaf01Icon, GiftIcon, MapsLocation01Icon, HeadsetIcon } from '@hugeicons/core-free-icons';
-const icons={menu:Menu01Icon,search:SearchIcon,account:User02Icon,bag:ShoppingBag01Icon,all:GridViewIcon,bestsellers:FireIcon,new:SparklesIcon,offers:DiscountTag01Icon,nuts:OrganicFoodIcon,snacks:CookieIcon,fruits:Apple01Icon,pantry:Bread01Icon,beverages:Coffee01Icon,plant:Leaf01Icon,gifts:GiftIcon,store:MapsLocation01Icon,help:HeadsetIcon};
+import { Menu01Icon, SearchIcon, User02Icon, ShoppingBag01Icon, GridViewIcon, FireIcon, SparklesIcon, DiscountTag01Icon, OrganicFoodIcon, CookieIcon, Apple01Icon, Bread01Icon, Coffee01Icon, Leaf01Icon, GiftIcon, MapsLocation01Icon, HeadsetIcon, Cancel01Icon } from '@hugeicons/core-free-icons';
+const icons={menu:Menu01Icon,search:SearchIcon,account:User02Icon,bag:ShoppingBag01Icon,all:GridViewIcon,bestsellers:FireIcon,new:SparklesIcon,offers:DiscountTag01Icon,nuts:OrganicFoodIcon,snacks:CookieIcon,fruits:Apple01Icon,pantry:Bread01Icon,beverages:Coffee01Icon,plant:Leaf01Icon,gifts:GiftIcon,store:MapsLocation01Icon,help:HeadsetIcon,close:Cancel01Icon};
 export type IconName=keyof typeof icons;
 export function Icon({name,size=24}:{name:IconName;size?:number}){
  return <HugeiconsIcon icon={icons[name]} size={size} strokeWidth={1.8} aria-hidden="true"/>;

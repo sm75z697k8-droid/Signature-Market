@@ -24,7 +24,7 @@ export function Header({ cartCount = 0, announcement, announcements = defaultAnn
   const [selection, setSelection] = useState<NavigationChoice | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const { headerRef, mode, expand } = useSmartHeader();
-  const displayMode = mode === 'top' ? 'top' : (menuOpen || notice || selection ? 'expanded' : mode);
+  const displayMode = mode === 'top' ? 'top' : (menuOpen || (notice && notice !== 'search') || selection ? 'expanded' : mode);
 
   useEffect(() => {
     if (!notice && !selection) return;
@@ -53,7 +53,7 @@ export function Header({ cartCount = 0, announcement, announcements = defaultAnn
 
   return (
     <header ref={headerRef} className="site-header" data-mode={displayMode}>
-      <div className="header-stack" onFocusCapture={expand}>
+      <div className="header-stack" onFocusCapture={event => { if (!(event.target instanceof HTMLElement && event.target.closest('.search-field'))) expand(); }}>
       <AnnouncementBar messages={announcement === undefined ? announcements : [{ id: 'custom', message: announcement }]} visible={displayMode === 'top' && !menuOpen}/>
       <div className="header-surface">
         <div className="header-inner">
@@ -78,8 +78,8 @@ export function Header({ cartCount = 0, announcement, announcements = defaultAnn
 
           <form className="search-field" role="search" onSubmit={event => { event.preventDefault(); if (query.trim()) { setSelection(null); setNotice('search'); } else inputRef.current?.focus(); }}>
             <button type="submit" className="search-trigger" aria-label="Submit product search"><Icon name="search" size={20}/></button>
-            <input ref={inputRef} type="search" name="q" aria-label="Search products" placeholder="Search nuts, snacks & more" value={query} onChange={event => setQuery(event.target.value)} enterKeyHint="search" autoComplete="off" />
-            {query && <button type="button" className="search-clear" aria-label="Clear search" onClick={() => { setQuery(''); inputRef.current?.focus(); }}>×</button>}
+            <input ref={inputRef} type="search" name="q" aria-label="Search products" placeholder="Search products" value={query} onChange={event => setQuery(event.target.value)} enterKeyHint="search" autoComplete="off" />
+            {query && <button type="button" className="search-clear" aria-label="Clear search" onPointerDown={event => { if (event.button === 0) event.preventDefault(); }} onClick={() => { setQuery(''); if (notice === 'search') setNotice(null); inputRef.current?.focus(); }}><span className="search-clear-disc"><Icon name="close" size={14}/></span></button>}
           </form>
         </div>
         <DesktopNavigation menuOpen={menuOpen} onOpenMenu={openShoppingMenu} onSelect={selectNavigation}/>

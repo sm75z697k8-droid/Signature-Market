@@ -96,7 +96,7 @@
   gap: 2px;
   min-width: 0;
   min-height: 44px;
-  padding: 0 8px 0 4px;
+  padding: 0 1px 0 4px;
   border: 0;
   border-radius: 999px;
   background: #F5F6F1;
@@ -104,9 +104,13 @@
   color: var(--muted);
   transition: box-shadow var(--motion), background var(--motion);
 }
-.search-field:focus-within { background: var(--surface); box-shadow: inset 0 0 0 1px var(--forest); outline: 2px solid var(--forest); outline-offset: 2px; }
+.search-field:focus-within { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--forest); }
+.search-field:focus-within .search-trigger { color: var(--forest); }
+.search-field:has(:focus-visible) { outline: 2px solid var(--forest); outline-offset: 2px; }
 .search-trigger, .search-clear { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; background: transparent; color: var(--muted); border-radius: 999px; }
-.search-clear { font-size: 23px; }
+.search-clear-disc { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #EDF2E8; color: var(--forest); transition: background var(--motion), transform var(--motion); }
+.search-clear:active .search-clear-disc { transform: scale(.9); background: var(--botanical); }
+.search-clear:hover .search-clear-disc { background: var(--botanical); }
 .search-field input { width: 100%; min-width: 0; height: 44px; border: 0; padding: 0; background: transparent; color: var(--ink); font-size: 16px; outline: none; }
 .search-field input:focus-visible { outline: none; }
 .search-field input::placeholder { color: var(--muted); opacity: 1; text-overflow: ellipsis; }
@@ -196,9 +200,16 @@
     margin-right: 0;
     transition: margin-right var(--header-motion), box-shadow var(--motion), background var(--motion);
   }
-  .site-header[data-mode="compact"] .search-field { margin-right: 48px; }
+  .site-header[data-mode="compact"] .search-field { margin-right: 52px; }
   .site-header[data-mode="compact"] .search-field input { text-overflow: ellipsis; }
 }
 @media (min-width: 768px) {
   .site-header { --announcement-height: 32px; }
+}
+
+/* V1.4.9: circular mobile bag surface, aligned with the search field. */
+@media (max-width: 767px) {
+  .header-inner .bag-action { border-radius: 50%; }
+  .header-inner .bag-action::before { inset: 0; border-radius: 50%; }
+  .site-header[data-mode="compact"] .header-inner .bag-action { --bag-shift: 51px; }
 }

@@ -2,7 +2,7 @@ import { Header } from './components/Header/Header';
 
 export default function App(){
   return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main" className="preview">
-    <p className="preview-label">DEVELOPMENT PREVIEW · V1.4.8</p>
+    <p className="preview-label">DEVELOPMENT PREVIEW · V1.4.9</p>
     <h1>Header & navigation preview</h1>
     <p>Explore the shopping menu, desktop category shortcuts or smart scrolling header.</p>
     <section className="scroll-preview" aria-label="Development scroll test">

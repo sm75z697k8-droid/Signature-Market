@@ -53,10 +53,8 @@ export function DigitalMembershipCard({ tier }: Props) {
   }, []);
 
   return <>
-    <button ref={triggerRef} type="button" className="digital-member-card digital-member-trigger" aria-haspopup="dialog" aria-controls={id} onClick={openCard}>
-      <span className="digital-member-icon"><Icon name="barcode" size={24}/></span>
-      <span className="digital-member-copy"><strong>Digital membership card</strong><small>Open full-screen card</small></span>
-      <span className="digital-member-chevron"><Icon name="next" size={18}/></span>
+    <button ref={triggerRef} type="button" className="member-id-trigger" aria-haspopup="dialog" aria-controls={id} onClick={openCard}>
+      <Icon name="barcode" size={21}/><span>Show membership card</span><Icon name="next" size={17}/>
     </button>
     <dialog ref={dialogRef} id={id} className="member-display" aria-labelledby={id + '-title'} aria-describedby={id + '-notice'} onCancel={event => { event.preventDefault(); closeCard(); }} onClick={event => { if (event.target === event.currentTarget) closeCard(); }}>
       <div className="member-display-panel">

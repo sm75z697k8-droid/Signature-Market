@@ -1,0 +1,36 @@
+/* Signature Personal — scoped to the member dashboard. Guest and credit views are unchanged. */
+.signature-personal { padding-top:18px; }
+.personal-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; }
+.signature-personal .personal-heading h1 { font-size:clamp(28px,4vw,38px); }
+.personal-settings { display:grid; place-items:center; width:44px; height:44px; flex:0 0 44px; border:1px solid var(--border); border-radius:50%; color:var(--forest); background:var(--surface); }
+.personal-test-label { display:flex; align-items:center; gap:6px; margin:0 0 14px; color:var(--muted); font-size:10px; line-height:1.5; }
+.personal-test-label span { width:6px; height:6px; flex:0 0 6px; border-radius:50%; background:var(--muted); }
+.signature-personal .account-welcome { gap:12px; padding:0; }
+.personal-identity { flex:1; min-width:0; }
+.personal-identity p { overflow-wrap:anywhere; }
+.personal-edit { display:inline-flex; gap:4px; align-items:center; min-height:44px; margin:0; padding:0; border:0; background:transparent; color:var(--forest); font-size:12px; font-weight:650; }
+.signature-personal .account-avatar { width:58px; height:58px; flex-basis:58px; align-self:flex-start; }
+.signature-personal .account-welcome h2 { font-size:20px; }
+.signature-personal .member-tier-card { position:relative; isolation:isolate; border-radius:24px; padding:20px; background:linear-gradient(125deg,#203f66 0%,#294d79 50%,#355b85 100%); }
+.signature-personal .member-tier-card[data-tier="gold"] { background:linear-gradient(125deg,#f2dba3 0%,#e3c481 54%,#d5b36a 100%); }
+.signature-personal .member-tier-card[data-tier="platinum"] { background:linear-gradient(125deg,#394248 0%,#515b62 56%,#5f6970 100%); }
+.signature-personal .member-tier-card::before { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; background:repeating-radial-gradient(ellipse at 113% -25%,transparent 0 12px,currentColor 13px,transparent 14px 22px); opacity:.055; }
+.signature-personal .member-tier-card h2 { margin:12px 0 16px; font-size:clamp(32px,4vw,40px); }
+.signature-personal .member-tier-bottom { padding-top:12px; }
+.member-id-trigger { display:flex; align-items:center; gap:9px; min-height:44px; width:100%; margin-top:14px; padding:10px 12px; border:1px solid var(--member-line); border-radius:12px; background:#ffffff18; color:var(--member-ink); text-align:left; font-size:12px; font-weight:650; }
+.member-id-trigger span { flex:1; min-width:0; }
+.member-id-trigger svg { flex-shrink:0; }
+.member-tier-card[data-tier=gold] .member-id-trigger { background:#ffffff40; }
+.signature-personal .personal-quick-access { padding:18px 12px 12px; }
+.signature-personal .account-shortcuts { gap:12px 4px; padding-bottom:2px; }
+.signature-personal .account-shortcuts button { min-height:72px; }
+.signature-personal .account-shortcut-icon { width:46px; height:46px; }
+.signature-personal .account-secondary .account-card { padding-top:16px; }
+.signature-personal .account-secondary .account-rows button { min-height:52px; }
+#personal-preferences { scroll-margin-top:180px; }
+#personal-preferences:focus { outline:2px solid var(--forest); outline-offset:3px; }
+.personal-signout { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:48px; border:1px solid var(--border); background:var(--surface); color:var(--sale); border-radius:var(--radius-card); font-size:13px; font-weight:650; margin-top:16px; }
+.signature-personal .account-footer { margin-top:20px; }
+@media(min-width:768px){.signature-personal{padding-top:28px}.signature-personal .account-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.signature-personal .member-tier-card{padding:24px}.signature-personal .personal-quick-access{padding:20px 16px 14px}.personal-signout{width:auto;min-width:180px;margin-left:auto}.personal-test-label{margin-bottom:20px}}
+@media(max-width:340px){.signature-personal .member-tier-card{padding:16px}.signature-personal .account-shortcut-icon{width:44px;height:44px}.signature-personal .account-shortcuts button{font-size:10px}}
+@media(hover:hover) and (pointer:fine){.member-id-trigger:hover{background:#ffffff30}.personal-edit:hover{text-decoration:underline}.personal-signout:hover{background:var(--canvas)}}

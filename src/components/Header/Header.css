@@ -63,8 +63,7 @@
   border-radius: 14px;
   transition: background var(--motion), color var(--motion), transform var(--motion);
 }
-.header-action:active { transform: scale(.95); }
-.header-action[aria-expanded=true] { background: var(--botanical); color: var(--forest); }
+.header-action[aria-expanded=true] { color: var(--forest); }
 .bag-action { position: relative; isolation: isolate; color: var(--forest); background: transparent; }
 .bag-action::before { content: ''; position: absolute; z-index: -1; inset: 3px; border-radius: 14px; background: #EDF2E8; transition: background var(--motion); }
 .bag-action[aria-expanded=true] { background: transparent; }
@@ -109,8 +108,6 @@
 .search-field:has(:focus-visible) { outline: 2px solid var(--forest); outline-offset: 2px; }
 .search-trigger, .search-clear { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; background: transparent; color: var(--muted); border-radius: 999px; }
 .search-clear-disc { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #EDF2E8; color: var(--forest); transition: background var(--motion), transform var(--motion); }
-.search-clear:active .search-clear-disc { transform: scale(.9); background: var(--botanical); }
-.search-clear:hover .search-clear-disc { background: var(--botanical); }
 .search-field input { width: 100%; min-width: 0; height: 44px; border: 0; padding: 0; background: transparent; color: var(--ink); font-size: 16px; outline: none; }
 .search-field input:focus-visible { outline: none; }
 .search-field input::placeholder { color: var(--muted); opacity: 1; text-overflow: ellipsis; }
@@ -119,8 +116,9 @@
 .header-notice[hidden] { display: none; }
 .header-notice p { margin: 0; }
 .header-notice button { min-height: 44px; border: 0; background: transparent; color: var(--forest); font-weight: 600; text-decoration: underline; }
-@media (hover: hover) {
-  .header-action:hover { background: var(--canvas); color: var(--forest); }
+@media (hover: hover) and (pointer: fine) {
+  .header-action:hover { color: var(--forest); }
+  .search-clear:hover .search-clear-disc { background: var(--botanical); }
   .bag-action:hover { background: transparent; color: var(--forest); }
   .bag-action:hover::before { background: var(--botanical); }
   .search-trigger:hover, .search-clear:hover { color: var(--forest); }
@@ -194,7 +192,6 @@
     transform: translateY(var(--bag-shift));
     transition: transform var(--header-motion), background var(--motion), color var(--motion);
   }
-  .header-inner .bag-action:active { transform: translateY(var(--bag-shift)) scale(.95); }
   .site-header[data-mode="compact"] .bag-action { --bag-shift: 51px; }
   .header-inner .search-field {
     margin-right: 0;
@@ -213,3 +210,22 @@
   .header-inner .bag-action::before { inset: 0; border-radius: 50%; }
   .site-header[data-mode="compact"] .header-inner .bag-action { --bag-shift: 51px; }
 }
+
+/* V1.4.10: local tap feedback without shifting the touch targets or header layout. */
+.header-inner :is(.header-action, .search-trigger, .search-clear) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.header-inner :is(.menu-action, .account-action, .search-trigger) > svg,
+.header-inner .bag-icon > svg,
+.header-inner .search-clear-disc {
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(.2,.65,.3,1), color 200ms ease, background 200ms ease;
+}
+.header-inner :is(.menu-action, .account-action, .search-trigger):active > svg,
+.header-inner .bag-action:active .bag-icon > svg,
+.header-inner .search-clear:active .search-clear-disc {
+  transform: scale(.92);
+  transition-duration: 120ms;
+}
+/* The input's focus border and the global keyboard focus-visible outline stay intact. */

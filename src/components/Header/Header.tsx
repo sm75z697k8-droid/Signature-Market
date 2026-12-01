@@ -62,7 +62,7 @@ export function Header({ cartCount = 0, announcement, announcements = defaultAnn
           </button>
 
           <a className="brand" href="./" aria-label="Signature Market home">
-            <img src={logo} width="310" height="64" alt="Signature Market" fetchPriority="high" />
+            <img src={logo} width="660" height="94" alt="Signature Market" fetchPriority="high" />
           </a>
 
           <div className="header-actions">

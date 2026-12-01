@@ -5,3 +5,9 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-vis
 .skip-link{position:absolute;top:-100px;left:16px;background:white;padding:12px;z-index:20}.skip-link:focus{top:12px}
 .preview{padding:48px 16px;text-align:center;max-width:var(--page-width);margin:auto;color:var(--muted)}.preview h1{font-family:var(--font-editorial);font-size:clamp(26px,4vw,40px);font-weight:500;color:var(--forest);margin:12px 0}.preview p{font-size:14px}.preview-label{font-size:11px!important;letter-spacing:.12em;font-weight:650}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Temporary scroll test; not a live catalogue. */
+.scroll-preview{display:grid;gap:16px;max-width:900px;margin:40px auto 0;text-align:left}
+.scroll-preview-block{min-height:clamp(230px,42vh,360px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius-card)}
+.scroll-preview-block h2{font-family:var(--font-editorial);font-weight:500;color:var(--forest);font-size:24px;margin:10px 0 0}
+.scroll-preview-block p{margin:8px 0 0;font-size:12px}

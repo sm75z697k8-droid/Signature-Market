@@ -2,10 +2,15 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--forest);
+  --announcement-height: 28px;
+  --header-offset: 0px;
+  --header-motion: 280ms cubic-bezier(.22,.61,.36,1);
   padding-top: env(safe-area-inset-top, 0px);
+  background: transparent;
+  pointer-events: none;
 }
 .announcement {
+  background: var(--forest);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -135,4 +140,65 @@
   /* Keep the wordmark legible on very narrow screens and preserve touch targets. */
   .header-inner { grid-template-columns: 44px minmax(0, 1fr) 88px; column-gap: 2px; padding-inline: max(10px, env(safe-area-inset-left, 0px)) max(10px, env(safe-area-inset-right, 0px)); }
   .header-actions { gap: 0; }
+}
+
+/* V1.4.6: the sticky shell keeps its normal flow height; only the visible stack moves. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  inset-inline: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--forest);
+  pointer-events: none;
+}
+.header-stack {
+  position: relative;
+  pointer-events: auto;
+  transform: translate3d(0, calc(-1 * var(--header-offset)), 0);
+  transition: transform var(--header-motion);
+}
+.site-header > .navigation-drawer { pointer-events: auto; }
+.site-header[data-mode="expanded"], .site-header[data-mode="compact"] {
+  --header-offset: var(--announcement-height);
+}
+.site-header:not([data-mode="top"]) .announcement {
+  visibility: hidden;
+  pointer-events: none;
+}
+.site-header:not([data-mode="top"]) .header-surface {
+  box-shadow: 0 3px 12px rgba(41, 76, 54, .06);
+}
+@media (max-width: 767px) {
+  .site-header[data-mode="compact"] {
+    /* 44px control row + 7px grid gap; search remains below safe-area padding. */
+    --header-offset: calc(var(--announcement-height) + 51px);
+  }
+  .header-inner .menu-action, .header-inner .brand, .header-inner .account-action {
+    transition: opacity 180ms ease, visibility 0s, background var(--motion), color var(--motion);
+  }
+  .site-header[data-mode="compact"] .header-inner .menu-action,
+  .site-header[data-mode="compact"] .header-inner .brand,
+  .site-header[data-mode="compact"] .header-inner .account-action {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .header-inner .bag-action {
+    --bag-shift: 0px;
+    transform: translateY(var(--bag-shift));
+    transition: transform var(--header-motion), background var(--motion), color var(--motion);
+  }
+  .header-inner .bag-action:active { transform: translateY(var(--bag-shift)) scale(.95); }
+  .site-header[data-mode="compact"] .bag-action { --bag-shift: 51px; }
+  .header-inner .search-field {
+    margin-right: 0;
+    transition: margin-right var(--header-motion), box-shadow var(--motion), background var(--motion);
+  }
+  .site-header[data-mode="compact"] .search-field { margin-right: 48px; }
+  .site-header[data-mode="compact"] .search-field input { text-overflow: ellipsis; }
+}
+@media (min-width: 768px) {
+  .site-header { --announcement-height: 32px; }
 }

@@ -3,6 +3,7 @@ import { Icon } from '../Icon';
 import logo from '../../assets/logo.png';
 import { NavigationDrawer } from '../Navigation/NavigationDrawer';
 import type { NavigationChoice } from '../Navigation/NavigationDrawer';
+import { useSmartHeader } from './useSmartHeader';
 import './Header.css';
 
 type Action = 'account' | 'bag' | 'search';
@@ -18,6 +19,8 @@ export function Header({ cartCount = 0, announcement = 'Everyday wellness, beaut
   const [menuOpen, setMenuOpen] = useState(false);
   const [selection, setSelection] = useState<NavigationChoice | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { headerRef, mode, expand } = useSmartHeader();
+  const displayMode = mode === 'top' ? 'top' : (menuOpen || notice || selection ? 'expanded' : mode);
 
   useEffect(() => {
     if (!notice && !selection) return;
@@ -40,7 +43,8 @@ export function Header({ cartCount = 0, announcement = 'Everyday wellness, beaut
   const count = Number.isFinite(cartCount) ? Math.max(0, Math.floor(cartCount)) : 0;
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header" data-mode={displayMode}>
+      <div className="header-stack" onFocusCapture={expand}>
       <div className="announcement">
         <span>{announcement}</span>
       </div>
@@ -75,6 +79,7 @@ export function Header({ cartCount = 0, announcement = 'Everyday wellness, beaut
           <p role="status">{notice ? messages[notice] : selectionMessage}</p>
           <button type="button" onClick={() => { setNotice(null); setSelection(null); }}>Dismiss</button>
         </div>
+      </div>
       </div>
       <NavigationDrawer open={menuOpen} onClose={() => setMenuOpen(false)} onSelect={selectNavigation}/>
     </header>

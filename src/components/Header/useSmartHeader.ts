@@ -48,7 +48,12 @@ export function useSmartHeader() {
         anchor = y;
         return;
       }
-      // Keep focused shopping controls stable, including keyboard navigation.
+      // The bag is already reachable in compact mode; focusing it must not move it.
+      if (header.querySelector('.bag-action:focus-visible')) {
+        anchor = y;
+        return;
+      }
+      // Keep other keyboard-focused shopping controls visible.
       if (header.querySelector('.header-stack :focus-visible')) {
         setMode('expanded');
         anchor = y;
@@ -72,10 +77,14 @@ export function useSmartHeader() {
     if (anchor > TOP_THRESHOLD) setMode('expanded');
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
+    header.addEventListener('focusout', schedule);
+    header.addEventListener('close', schedule, true);
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      header.removeEventListener('focusout', schedule);
+      header.removeEventListener('close', schedule, true);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);

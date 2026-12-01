@@ -68,7 +68,12 @@ export function NavigationDrawer({ open, onClose, onSelect }: Props) {
     panel.addEventListener('transitionend', onTransitionEnd);
     dialog.classList.remove('is-visible');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
-    else fallback = window.setTimeout(finish, 450);
+    else {
+      // Use the CSS transition duration so the fallback cannot cut off slower motion.
+      const duration = getComputedStyle(panel).transitionDuration.split(',')[0].trim();
+      const milliseconds = parseFloat(duration) * (duration.endsWith('ms') ? 1 : 1000);
+      fallback = window.setTimeout(finish, (Number.isFinite(milliseconds) ? milliseconds : 750) + 150);
+    }
 
     return () => {
       if (fallback !== undefined) window.clearTimeout(fallback);

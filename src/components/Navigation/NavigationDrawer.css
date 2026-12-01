@@ -15,8 +15,8 @@
 .navigation-drawer::backdrop { background: transparent; }
 /* The dialog itself supplies the scrim so its fade follows the same state as the panel. */
 .navigation-drawer {
-  --drawer-open-time: 420ms;
-  --drawer-close-time: 340ms;
+  --drawer-open-time: 900ms;
+  --drawer-close-time: 750ms;
   --drawer-open-ease: cubic-bezier(.55, 0, .28, 1);
   --drawer-close-ease: cubic-bezier(.15, .65, .35, 1);
   background: rgba(20, 32, 23, 0);

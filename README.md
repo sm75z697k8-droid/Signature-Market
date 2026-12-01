@@ -1,4 +1,4 @@
-# Signature Market — V1.3
-Development preview only. Phase 2: navigation drawer with native modal semantics, expandable proposed categories and explicit preview destinations. Phase 1 header visual styling preserved. Logo supplied by user (lossless indexed PNG).
+# Signature Market — V1.4
+Development preview only. Phase 2: navigation drawer with native modal semantics, consistent Hugeicons navigation icon rail, expandable proposed categories and explicit preview destinations. Phase 1 header visual styling preserved. Logo supplied by user (lossless indexed PNG).
 Approved direction: Modern Botanical; Plus Jakarta Sans Variable; Fraunces Variable; Hugeicons free stroke rounded.
 `npm install` then `npm run build`. `npm run dev` for local development. Hosting target: Cloudflare Workers static assets. Build output: dist. No live products, account, cart, payment or search service. Unavailable destinations explicitly announce their future phases. Category taxonomy is provisional; no product claims or images are fabricated. No credentials in source. Deploy only as a development preview; production domain and services require separate approval.

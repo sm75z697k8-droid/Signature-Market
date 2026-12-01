@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../Icon';
+import type { IconName } from '../Icon';
+const categoryIcons: Record<string, IconName> = { nuts: 'nuts', snacks: 'snacks', fruits: 'fruits', pantry: 'pantry', beverages: 'beverages', 'plant-origins': 'plant', gifts: 'gifts' };
 import { categories, discovery } from './navigation';
 import './NavigationDrawer.css';
 
@@ -86,7 +88,7 @@ export function NavigationDrawer({ open, onClose, onSelect }: Props) {
           <nav aria-label="Shopping navigation">
             <section className="drawer-section" aria-labelledby="discovery-title">
               <h3 id="discovery-title">Discover</h3>
-              {discovery.map(item => <button key={item.id} type="button" className={`drawer-row discovery-row${item.id === 'offers' ? ' offers-row' : ''}`} onClick={() => select(item.label)}><span>{item.label}</span><span className="drawer-chevron" aria-hidden="true"/></button>)}
+              {discovery.map(item => <button key={item.id} type="button" className={`drawer-row discovery-row${item.id === 'offers' ? ' offers-row' : ''}`} onClick={() => select(item.label)}><span className="drawer-row-icon"><Icon name={item.id} size={19}/></span><span className="drawer-row-label">{item.label}</span><span className="drawer-chevron" aria-hidden="true"/></button>)}
             </section>
             <section className="drawer-section" aria-labelledby="categories-title">
               <h3 id="categories-title">Shop by category</h3>
@@ -94,7 +96,7 @@ export function NavigationDrawer({ open, onClose, onSelect }: Props) {
                 const isExpanded = expanded === category.id;
                 return <div key={category.id} className="drawer-category">
                   <button type="button" className="drawer-row category-row" aria-expanded={isExpanded} aria-controls={`category-${category.id}`} onClick={() => setExpanded(isExpanded ? null : category.id)}>
-                    <span>{category.label}</span><span className="drawer-chevron category-chevron" aria-hidden="true"/>
+                    <span className="drawer-row-icon"><Icon name={categoryIcons[category.id]} size={19}/></span><span className="drawer-row-label">{category.label}</span><span className="drawer-chevron category-chevron" aria-hidden="true"/>
                   </button>
                   <div className="drawer-subcategories" id={`category-${category.id}`} hidden={!isExpanded}>
                     <button type="button" onClick={() => select(category.label)}>View all</button>
@@ -105,8 +107,8 @@ export function NavigationDrawer({ open, onClose, onSelect }: Props) {
             </section>
             <section className="drawer-section drawer-support" aria-labelledby="support-title">
               <h3 id="support-title">More</h3>
-              <button type="button" className="drawer-row" onClick={() => select('Store locator','store')}><span>Store locator</span><span className="drawer-chevron" aria-hidden="true"/></button>
-              <button type="button" className="drawer-row" onClick={() => select('Help & support','help')}><span>Help & support</span><span className="drawer-chevron" aria-hidden="true"/></button>
+              <button type="button" className="drawer-row" onClick={() => select('Store locator','store')}><span className="drawer-row-icon"><Icon name="store" size={19}/></span><span className="drawer-row-label">Store locator</span><span className="drawer-chevron" aria-hidden="true"/></button>
+              <button type="button" className="drawer-row" onClick={() => select('Help & support','help')}><span className="drawer-row-icon"><Icon name="help" size={19}/></span><span className="drawer-row-label">Help & support</span><span className="drawer-chevron" aria-hidden="true"/></button>
             </section>
           </nav>
           <p className="drawer-footer">Everyday wellness, beautifully simple.</p>

@@ -73,3 +73,10 @@
 .drawer-footer { margin: 8px 8px 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 @media (hover:hover) { .drawer-row:hover,.drawer-subcategories button:hover { background: var(--canvas); color: var(--forest); } .drawer-close:hover,.drawer-welcome:hover { background: var(--botanical); } }
 @media (prefers-reduced-motion: reduce) { .navigation-drawer::backdrop,.navigation-drawer.is-closing::backdrop { animation: none; } }
+
+/* V1.4: consistent icon rail, unchanged row height */
+.drawer-row { justify-content: flex-start; gap: 11px; }
+.drawer-row-icon { display: inline-flex; width: 23px; height: 23px; flex: 0 0 23px; align-items: center; justify-content: center; color: var(--forest); }
+.drawer-row-label { flex: 1; min-width: 0; }
+.offers-row .drawer-row-icon { color: var(--sale); }
+.drawer-subcategories { margin-left: 33px; }

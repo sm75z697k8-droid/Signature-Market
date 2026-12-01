@@ -57,8 +57,8 @@ export function AccountPage() {
             <h2 id="settings-title">Account</h2>
             <div className="account-rows">{account.map(item => <button type="button" key={item.label} onClick={() => show(item)}><span className="account-row-icon"><Icon name={item.icon} size={21}/></span><span>{item.label}</span><Icon name="next" size={16}/></button>)}</div>
           </section>
-          <section className="account-card" aria-labelledby="support-title">
-            <h2 id="support-title">Support</h2>
+          <section className="account-card" aria-labelledby="account-support-title">
+            <h2 id="account-support-title">Support</h2>
             <div className="account-rows">{support.map(item => <button type="button" key={item.label} onClick={() => show(item)}><span className="account-row-icon"><Icon name={item.icon} size={21}/></span><span>{item.label}</span><Icon name="next" size={16}/></button>)}</div>
           </section>
         </div>

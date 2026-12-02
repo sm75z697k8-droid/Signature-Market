@@ -187,6 +187,6 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
         {!demo && <a className="settings-test-signin" href="?view=signin">Start test sign-in <Icon name="next" size={17}/></a>}
       </div>
     </div>
-    <p className="account-footer">Development preview · V1.5.9</p>
+    <p className="account-footer">Development preview · V1.5.10</p>
   </main>;
 }

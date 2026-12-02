@@ -71,7 +71,7 @@ export function StoreCreditPage({tier,demo=false}:{tier:MembershipTier;demo?:boo
           </section>
           <a href="../" className="credit-shop"><Icon name="bag" size={20}/> Continue shopping</a>
         </div>
-        <p className="credit-footnote">Development preview · V1.5.9<br/>Account not connected. No real balance, transactions or redemption available.</p>
+        <p className="credit-footnote">Development preview · V1.5.10<br/>Account not connected. No real balance, transactions or redemption available.</p>
       </div>
     </div>
   </main>;

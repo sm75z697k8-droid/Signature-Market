@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '../../components/Icon';
 import type { IconName } from '../../components/Icon';
+import { MembershipBenefitsPage } from './MembershipBenefitsPage';
 import { MembershipCard } from './MembershipCard';
 import { DigitalMembershipCard } from './DigitalMembershipCard';
 import { membershipTiers, tierNames } from './membershipTiers';
@@ -81,6 +82,7 @@ export function AccountPage() {
   }
   if (!isDemoSession && params.get('view') === 'signin') return <DemoSignIn/>;
   if (isMemberPreview && params.get('view') === 'credit') return <StoreCreditPage tier={tier} demo={isDemoSession}/>;
+  if (isMemberPreview && settingsView === 'membership') return <MembershipBenefitsPage tier={tier} demo={isDemoSession}/>;
   if (isMemberPreview && isSettingsView(settingsView)) return <AccountSettingsPage key={settingsView} view={settingsView} tier={tier} demo={isDemoSession}/>;
   return (
     <main id="main" className={isMemberPreview ? "account-page signature-personal" : "account-page"}>
@@ -101,7 +103,7 @@ export function AccountPage() {
           </section>
           {isMemberPreview && <div className="personal-desktop-intro"><h2>{isDemoSession ? `Hello, ${demoProfile.name}!` : "Hello, Member"}</h2><p>Your membership and shopping, all in one place.</p></div>}
           {isMemberPreview ? <>
-            <MembershipCard tier={tier} onBenefits={() => setNotice('Tier benefits and qualification requirements have not yet been verified.')} creditHref={isDemoSession ? '?view=credit' : memberPreviewHref(tier, 'credit')}>
+            <MembershipCard tier={tier} onBenefits={() => window.location.assign(isDemoSession ? '?view=membership' : memberPreviewHref(tier, 'membership'))} creditHref={isDemoSession ? '?view=credit' : memberPreviewHref(tier, 'credit')}>
               <DigitalMembershipCard tier={tier}/>
             </MembershipCard>
           </> : <section className="membership-card" aria-labelledby="membership-title">
@@ -118,7 +120,7 @@ export function AccountPage() {
           </section>
         </div>
         <div className={isMemberPreview ? "account-secondary personal-sidebar" : "account-secondary"}>
-          {isMemberPreview && <div className="personal-sidebar-intro"><div className="personal-sidebar-identity"><div className="account-avatar">{avatar(24)}</div><div><strong>{isDemoSession ? demoProfile.name : 'Member preview'}</strong><p>{isDemoSession ? demoMember.email : 'Illustrative member profile'}</p></div></div><nav aria-label="Account overview"><a href="#account-overview" className="personal-overview-link" aria-current="page"><Icon name="all" size={20}/><span>Overview</span></a></nav></div>}
+          {isMemberPreview && <div className="personal-sidebar-intro"><div className="personal-sidebar-identity"><div className="account-avatar">{avatar(24)}</div><div><strong>{isDemoSession ? demoProfile.name : 'Member preview'}</strong><p>{isDemoSession ? demoMember.email : 'Illustrative member profile'}</p></div></div><nav aria-label="Account overview"><a href="#account-overview" className="personal-overview-link" aria-current="page"><Icon name="all" size={20}/><span>Overview</span></a><a className="personal-membership-link" href={isDemoSession ? "?view=membership" : memberPreviewHref(tier,"membership")}><Icon name="plant" size={20}/><span>Membership</span></a></nav></div>}
           <section className="account-card" id={isMemberPreview ? "personal-preferences" : undefined} tabIndex={isMemberPreview ? -1 : undefined} aria-labelledby="settings-title">
             <h2 id="settings-title">{isMemberPreview ? "Preferences" : "Account"}</h2>
             <div className="account-rows">{(isMemberPreview ? preferences : account).map(item => <button type="button" key={item.label} onClick={() => show(item)}><span className="account-row-icon"><Icon name={item.icon} size={21}/></span><span>{item.label}</span><Icon name="next" size={16}/></button>)}</div>
@@ -130,7 +132,7 @@ export function AccountPage() {
           {isDemoSession && <button type="button" className="personal-signout" onClick={signOut}><Icon name="logout" size={20}/> Sign out</button>}
         </div>
       </div>
-      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.7.1</span></p>
+      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.8</span></p>
       {notice && <div className="account-notice" role="region" aria-label="Feature availability"><p role="status">{notice}</p><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><Icon name="close" size={20}/></button></div>}
     </main>
   );

@@ -59,7 +59,7 @@ export function StoreCreditPage({ tier, demo = false }: { tier: MembershipTier; 
           </div>
         </section>
       </div>
-      <p className="account-footer">Development preview · V1.5.7<span>No real balance, transactions or credit redemption is available.</span></p>
+      <p className="account-footer">Development preview · V1.5.8<span>No real balance, transactions or credit redemption is available.</span></p>
     </main>
   );
 }

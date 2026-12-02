@@ -83,3 +83,5 @@
   .signature-personal .account-shortcut-icon svg { width:26px; height:26px; }
 }
 @media(min-width:1440px) { .signature-personal { padding-inline:40px; } .signature-personal .account-layout { gap:32px; } }
+
+@media(min-width:1024px){.personal-membership-link{display:flex;align-items:center;gap:11px;min-height:44px;padding:8px 10px;border-radius:10px;color:var(--forest);font-size:13px;font-weight:600;text-decoration:none;margin-top:4px}.personal-membership-link:hover{background:var(--canvas)}}

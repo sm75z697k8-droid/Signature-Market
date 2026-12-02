@@ -5,7 +5,7 @@ export function previewTier(value: string | null): MembershipTier {
   return membershipTiers.find(tier => tier === value) ?? 'blue';
 }
 
-export function memberPreviewHref(tier: MembershipTier, view?: 'credit' | 'profile' | 'notifications' | 'privacy' | 'addresses') {
+export function memberPreviewHref(tier: MembershipTier, view?: 'membership' | 'credit' | 'profile' | 'notifications' | 'privacy' | 'addresses') {
   const params = new URLSearchParams({ preview: 'member', tier });
   if (view) params.set('view', view);
   return '?' + params.toString();

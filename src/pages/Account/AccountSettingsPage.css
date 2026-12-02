@@ -54,7 +54,10 @@
 
 /* Mobile settings are contextual, not shopping navigation. */
 .settings-mobile-nav,.settings-avatar-trigger { display:none; }
-.settings-avatar-sheet { border:0; padding:0; background:transparent; color:var(--ink); width:min(100%,420px); max-width:100%; margin:auto; }
+.settings-avatar-sheet { border:0; padding:0; background:transparent; color:var(--ink); position:fixed; inset:auto; top:var(--sheet-top,0px); left:var(--sheet-left,0px); width:var(--sheet-width,100%); height:var(--sheet-height,100dvh); max-width:none; max-height:none; margin:0; overflow:hidden; overscroll-behavior:contain; }
+.settings-avatar-sheet[open] { display:flex; align-items:center; justify-content:center; }
+.settings-avatar-sheet .settings-sheet-panel { width:min(100%,420px); max-height:100%; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+.settings-avatar-sheet .settings-avatar-options { min-width:0; }
 .settings-avatar-sheet::backdrop { background:rgba(20,32,23,.50); }
 .settings-sheet-panel { background:var(--surface); border-radius:24px; padding:20px; display:grid; gap:16px; }
 .settings-sheet-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -97,8 +100,9 @@
   .settings-avatar-copy { flex:1; display:grid; gap:4px; }
   .settings-avatar-copy strong { font-size:13px; color:var(--ink); }
   .settings-avatar-copy small { font-size:12px; color:var(--forest); }
-  .settings-avatar-sheet { position:fixed; inset:auto 0 0; width:100%; max-width:100%; max-height:90dvh; margin:0; }
-  .settings-sheet-panel { border-radius:24px 24px 0 0; padding:18px 20px max(24px,env(safe-area-inset-bottom,0px)); overflow:auto; }
+  .settings-avatar-sheet[open] { align-items:flex-end; }
+  .settings-avatar-sheet .settings-sheet-panel { width:100%; max-height:100%; }
+  .settings-sheet-panel { border-radius:24px 24px 0 0; padding:18px max(20px,env(safe-area-inset-right,0px)) max(24px,calc(env(safe-area-inset-bottom,0px) + 12px)) max(20px,env(safe-area-inset-left,0px)); overflow-y:auto; }
   .settings-avatar-sheet[open] .settings-sheet-panel { animation:settings-sheet-enter 260ms cubic-bezier(.22,.61,.36,1) both; }
   .settings-field { gap:6px; }
   .settings-actions { grid-template-columns:1fr; gap:8px; padding-top:4px; }
@@ -110,5 +114,5 @@
   .settings-description { margin:-6px 0 0; }
   .account-settings-page .account-footer { margin-top:20px; }
 }
-@keyframes settings-sheet-enter { from {transform:translateY(100%)} to {transform:translateY(0)} }
+@keyframes settings-sheet-enter { from {transform:translateY(24px);opacity:0} to {transform:translateY(0);opacity:1} }
 @media(max-width:340px){.settings-panel{padding:12px}.settings-actions.has-changes{grid-template-columns:1fr}.settings-mobile-nav .disclosure-trigger{padding-inline:10px}}

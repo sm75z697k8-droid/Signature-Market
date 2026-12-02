@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatedDisclosure } from '../../components/AnimatedDisclosure/AnimatedDisclosure';
 import { Icon } from '../../components/Icon';
 import type { IconName } from '../../components/Icon';
@@ -53,17 +54,53 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
   function openAvatar() {
     const dialog = avatarDialog.current;
     if (!demo || !dialog || dialog.open) return;
+    // Dismiss the keyboard before measuring Safari's visible viewport.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     const body = document.body;
-    const y = window.scrollY;
-    const before = {position:body.style.position,top:body.style.top,width:body.style.width,overflow:body.style.overflow};
-    dialog.showModal();
-    Object.assign(body.style,{position:'fixed',top:`-${y}px`,width:'100%',overflow:'hidden'});
-    unlock.current = () => { Object.assign(body.style,before); window.scrollTo(0,y); };
+    const root = document.documentElement;
+    const x = window.scrollX, y = window.scrollY;
+    const before = {position:body.style.position,top:body.style.top,left:body.style.left,width:body.style.width,overflow:body.style.overflow};
+    const rootOverflow = root.style.overflow;
+    const viewport = window.visualViewport;
+    function syncViewport() {
+      // Measure the actual visible viewport, including Safari toolbar changes.
+      dialog!.style.setProperty('--sheet-top', `${viewport?.offsetTop ?? 0}px`);
+      dialog!.style.setProperty('--sheet-left', `${viewport?.offsetLeft ?? 0}px`);
+      dialog!.style.setProperty('--sheet-width', `${viewport?.width ?? window.innerWidth}px`);
+      dialog!.style.setProperty('--sheet-height', `${viewport?.height ?? window.innerHeight}px`);
+    }
+    Object.assign(body.style,{position:'fixed',top:`-${y}px`,left:`-${x}px`,width:'100%',overflow:'hidden'});
+    root.style.overflow = 'hidden';
+    syncViewport();
+    viewport?.addEventListener('resize',syncViewport);
+    viewport?.addEventListener('scroll',syncViewport);
+    window.addEventListener('resize',syncViewport);
+    unlock.current = () => {
+      viewport?.removeEventListener('resize',syncViewport);
+      viewport?.removeEventListener('scroll',syncViewport);
+      window.removeEventListener('resize',syncViewport);
+      Object.assign(body.style,before);
+      root.style.overflow = rootOverflow;
+      window.scrollTo(x,y);
+    };
+    try {
+      dialog.showModal();
+      dialog.querySelector<HTMLButtonElement>('.settings-sheet-heading button')?.focus({preventScroll:true});
+      syncViewport();
+    } catch {
+      unlock.current?.(); unlock.current = null;
+      setError(true); setFeedback('Unable to open the avatar picker. Please try again.');
+    }
+  }
+  function restoreAvatarPage() {
+    if (!unlock.current) return;
+    const release = unlock.current; unlock.current = null;
+    release();
+    avatarTrigger.current?.focus({preventScroll:true});
   }
   function closeAvatar() {
     avatarDialog.current?.close();
-    unlock.current?.(); unlock.current = null;
-    avatarTrigger.current?.focus({preventScroll:true});
+    restoreAvatarPage();
   }
   function update<K extends keyof DemoProfile>(key: K, value: DemoProfile[K]) {
     setDraft(current => ({ ...current, [key]: value }));
@@ -109,7 +146,7 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
         {view === 'profile' && <form className="account-card settings-panel" onSubmit={event => { event.preventDefault(); save(); }}>
           <h2 className="settings-profile-heading">Profile details</h2><p className="settings-description settings-profile-description">Manage how your test account appears in the dashboard.</p>
           <button type="button" ref={avatarTrigger} className="settings-avatar-trigger" disabled={!demo} aria-haspopup="dialog" onClick={openAvatar}><span className="settings-avatar">{avatar(draft.avatar)}</span><span className="settings-avatar-copy"><strong>Profile avatar</strong><small>Change avatar</small></span><Icon name="next" size={18}/></button>
-          <dialog ref={avatarDialog} className="settings-avatar-sheet" aria-labelledby="avatar-sheet-title" onCancel={event=>{event.preventDefault();closeAvatar();}} onClick={event=>{if(event.target===event.currentTarget)closeAvatar();}}><div className="settings-sheet-panel"><div className="settings-sheet-heading"><h2 id="avatar-sheet-title">Choose avatar</h2><button type="button" aria-label="Close avatar picker" onClick={closeAvatar}><Icon name="close" size={22}/></button></div><div className="settings-avatar-options">{(['icon','initials'] as const).map(style=><button key={style} type="button" aria-pressed={draft.avatar===style} onClick={()=>{update('avatar',style);closeAvatar();}}><span className="settings-avatar">{avatar(style)}</span><span>{style==='icon'?'Default':'Initials'}</span></button>)}</div></div></dialog>
+          {createPortal(<dialog ref={avatarDialog} className="settings-avatar-sheet" aria-labelledby="avatar-sheet-title" onClose={()=>{if(!avatarDialog.current?.open)restoreAvatarPage();}} onCancel={event=>{event.preventDefault();closeAvatar();}} onClick={event=>{if(event.target===event.currentTarget)closeAvatar();}}><div className="settings-sheet-panel"><div className="settings-sheet-heading"><h2 id="avatar-sheet-title">Choose avatar</h2><button type="button" aria-label="Close avatar picker" autoFocus onClick={closeAvatar}><Icon name="close" size={22}/></button></div><div className="settings-avatar-options">{(['icon','initials'] as const).map(style=><button key={style} type="button" aria-pressed={draft.avatar===style} onClick={()=>{update('avatar',style);closeAvatar();}}><span className="settings-avatar">{avatar(style)}</span><span>{style==='icon'?'Default':'Initials'}</span></button>)}</div></div></dialog>, document.body)}
           <fieldset disabled={!demo} className="settings-avatar-field"><legend>Profile avatar</legend><div className="settings-avatar-options">{(['icon','initials'] as const).map(style => <button key={style} type="button" aria-pressed={draft.avatar === style} onClick={() => update('avatar',style)}><span className="settings-avatar">{avatar(style)}</span><span>{style === 'icon' ? 'Default' : 'Initials'}</span></button>)}</div></fieldset>
           <label className="settings-field">Display name<input type="text" value={draft.name} onChange={event => update('name', event.target.value)} maxLength={60} required readOnly={!demo} autoComplete="off" spellCheck={false}/></label>
           <label className="settings-field">Email address<span className="settings-locked-field"><input type="email" value={demoMember.email} readOnly autoComplete="off"/><Icon name="security" size={17}/></span><small>Changes require account verification.</small></label>
@@ -129,6 +166,6 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
         {!demo && <a className="settings-test-signin" href="?view=signin">Start test sign-in <Icon name="next" size={17}/></a>}
       </div>
     </div>
-    <p className="account-footer">Development preview · V1.5.8.2</p>
+    <p className="account-footer">Development preview · V1.5.8.3</p>
   </main>;
 }

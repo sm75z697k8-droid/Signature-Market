@@ -14,7 +14,7 @@ export default function App(){
     return <><a className="skip-link" href="#main">Skip to content</a>{settings ? <><div className="settings-storefront-header"><Header accountPage/></div><SettingsMobileHeader title={params.get("view") === "membership" ? "Membership" : "My account"} backHref={demo ? "./" : memberPreviewHref(previewTier(params.get("tier")))}/></> : <Header accountPage/>}<AccountPage/></>;
   }
   return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main" className="preview">
-    <p className="preview-label">DEVELOPMENT PREVIEW · V1.5.8.2</p>
+    <p className="preview-label">DEVELOPMENT PREVIEW · V1.5.8.3</p>
     <h1>Header & navigation preview</h1>
     <p>Explore the shopping menu, desktop category shortcuts or smart scrolling header.</p>
     <section className="scroll-preview" aria-label="Development scroll test">

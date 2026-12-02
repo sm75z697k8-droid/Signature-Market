@@ -1,6 +1,5 @@
 .rewards-page{max-width:1200px;padding-top:18px}
 .rewards-layout,.rewards-workspace,.rewards-overview{display:grid;gap:16px;min-width:0;align-items:start}
-.rewards-sidebar{display:none}
 .rewards-heading h1{font-size:clamp(28px,4vw,38px)}
 .rewards-heading>p:last-child{font-size:13px;color:var(--muted);margin:7px 0 0}
 .rewards-page .rewards-tier-card{padding:22px}
@@ -66,5 +65,5 @@
 .rewards-footnote{text-align:center;font-size:11px}
 @media(max-width:767px){.rewards-page > .rewards-desktop-back{display:none}.rewards-page{padding-top:20px}.rewards-heading h1{font-size:28px}.rewards-workspace{gap:14px}}
 @media(min-width:768px){.rewards-overview{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.rewards-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}.rewards-benefit{padding:12px 0!important;border-top:0}.rewards-privileges,.rewards-milestone{padding:22px}.rewards-comparison table{font-size:13px}.rewards-shop{justify-self:start;min-width:230px;padding:0 24px}}
-@media(min-width:1024px){.rewards-layout{grid-template-columns:minmax(248px,.30fr) minmax(0,.70fr);gap:28px}.rewards-sidebar{display:grid;gap:12px;padding:16px}.rewards-sidebar nav{display:grid;gap:4px}.rewards-sidebar a,.rewards-signout{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;text-align:left}.rewards-sidebar a svg{flex-shrink:0;color:var(--forest)}.rewards-sidebar a[aria-current=page]{background:#edf2e8;color:var(--forest)}.rewards-side-support{border-top:1px solid var(--border);padding-top:10px}.rewards-side-support p{font-size:11px;color:var(--muted);margin:0 10px 5px;letter-spacing:.07em}.rewards-signout{color:var(--sale);border-top:1px solid var(--border);border-radius:0}.rewards-sidebar .personal-sidebar-identity .account-avatar{width:44px;height:44px;flex-basis:44px}.rewards-workspace{gap:20px}}
+@media(min-width:1024px){.rewards-layout{grid-template-columns:minmax(248px,.30fr) minmax(0,.70fr);gap:28px}.rewards-workspace{gap:20px}}
 @media(max-width:340px){.rewards-page .rewards-tier-card{padding:16px}.rewards-milestone,.rewards-privileges{padding:14px 12px}.rewards-comparison table{font-size:10px}.rewards-disclosures{padding-inline:10px}.rewards-tier-stats strong{font-size:19px}}

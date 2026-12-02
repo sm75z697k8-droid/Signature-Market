@@ -1,27 +1,48 @@
-.credit-layout,.credit-summary { display:grid; gap:16px; min-width:0; align-content:start; }
-.credit-balance { background:var(--forest); color:var(--surface); border-radius:20px; padding:22px; }
-.credit-balance-top { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--botanical); }
-.credit-balance-top h2 { margin:0; font-size:13px; font-weight:600; }
-.credit-balance-amount { display:block; margin:16px 0 6px; font-size:clamp(34px,5vw,44px); line-height:1.15; font-weight:650; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
-.credit-balance p { font-size:11px; color:var(--botanical); line-height:1.6; margin:0; }
-.credit-totals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; border-top:1px solid #ffffff35; margin-top:20px; padding-top:16px; }
-.credit-totals > div { display:grid; gap:5px; }
-.credit-totals > div + div { border-left:1px solid #ffffff35; padding-left:16px; }
-.credit-totals span { color:var(--botanical); font-size:11px; }
-.credit-totals strong { font-size:19px; font-weight:650; font-variant-numeric:tabular-nums; }
-.credit-expiry,.credit-guide { display:flex; align-items:flex-start; gap:12px; padding:16px; }
-.credit-info-icon { display:grid; place-items:center; width:44px; height:44px; flex:0 0 44px; background:#edf2e8; color:var(--forest); border-radius:12px; }
-.credit-expiry h2,.credit-guide h2 { margin:2px 0 6px; font-size:13px; }
-.credit-expiry p,.credit-guide p { margin:0; color:var(--muted); font-size:12px; line-height:1.65; }
-.credit-history { padding:18px 16px; }
-.credit-history-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--forest); margin-bottom:14px; }
-.credit-history-heading h2 { margin:0; }
-.credit-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; background:var(--canvas); padding:4px; border-radius:12px; }
-.credit-filters button { min-height:44px; color:var(--muted); font-size:12px; font-weight:650; border:1px solid transparent; background:transparent; border-radius:9px; }
-.credit-filters button[aria-pressed=true] { background:var(--surface); border-color:var(--border); color:var(--forest); }
-.credit-history-empty { display:grid; justify-items:center; text-align:center; gap:10px; padding:38px 8px 24px; }
-.credit-empty-icon { display:grid; place-items:center; width:64px; height:64px; border-radius:50%; color:var(--forest); background:#edf2e8; }
-.credit-history-empty h3 { font-size:14px; margin:4px 0 0; }
-.credit-history-empty p { max-width:300px; color:var(--muted); font-size:12px; line-height:1.65; margin:0; }
-@media(min-width:768px){.credit-layout{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:start}.credit-summary{gap:20px}.credit-history{padding:22px;min-height:340px}}
-@media(max-width:340px){.credit-balance{padding:18px}.credit-expiry,.credit-guide{padding:12px}.credit-totals{gap:8px}.credit-totals>div+div{padding-left:8px}}
+.account-page.credit-page{max-width:1200px}
+.wallet-layout,.wallet-workspace,.credit-layout{display:grid;gap:16px;min-width:0;align-items:start}
+.wallet-heading h1{font-size:clamp(28px,4vw,38px)}
+.wallet-heading>p:last-child{font-size:13px;color:var(--muted);margin:7px 0 0;line-height:1.5}
+.credit-balance{background:var(--forest);color:white;border-radius:24px;padding:20px;min-width:0;grid-area:balance}
+.credit-balance-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--botanical)}
+.credit-balance-top h2{margin:0;font-size:13px;font-weight:600}
+.credit-wallet-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#ffffff19;color:white}
+.credit-balance-amount{display:block;margin:8px 0 6px;font-size:clamp(34px,5vw,44px);line-height:1.15;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.credit-balance p{font-size:11px;color:var(--botanical);line-height:1.6;margin:0}
+.credit-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid #ffffff35;margin-top:18px;padding-top:15px}
+.credit-totals>div{display:grid;gap:7px;min-width:0}
+.credit-totals>div+div{border-left:1px solid #ffffff35;padding-left:12px}
+.credit-totals span{display:flex;align-items:center;gap:5px;color:var(--botanical);font-size:11px;line-height:1.4}
+.credit-totals span svg{flex-shrink:0}
+.credit-totals strong{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.credit-activity{grid-area:activity;min-width:0}
+.credit-information{grid-area:info;min-width:0}
+.credit-activity>h2,.credit-information>h2{margin:0 0 10px;font-size:16px;font-weight:700;color:var(--ink)}
+.credit-layout{grid-template-areas:"balance" "activity" "info" "shop"}
+.credit-page .credit-history{padding:14px}
+.credit-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate;background:var(--canvas);padding:4px;border-radius:12px}
+.credit-filter-indicator{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border:1px solid var(--border);border-radius:9px;background:var(--surface);box-shadow:0 1px 3px #00000008;pointer-events:none;transition:transform 280ms cubic-bezier(.25,.8,.25,1)}
+.credit-filters[data-selected="1"] .credit-filter-indicator{transform:translateX(100%)}
+.credit-filters[data-selected="2"] .credit-filter-indicator{transform:translateX(200%)}
+.credit-filters button{position:relative;min-width:0;min-height:44px;color:var(--muted);font-size:12px;font-weight:650;border:0;background:transparent;border-radius:9px;transition:color 280ms ease;touch-action:manipulation}
+.credit-filters button[aria-pressed=true]{color:var(--forest)}
+.credit-history-empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:24px 8px 14px}
+.credit-empty-icon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;color:var(--forest);background:#edf2e8}
+.credit-history-empty h3{font-size:14px;margin:2px 0 0;line-height:1.4}
+.credit-history-empty p{max-width:300px;color:var(--muted);font-size:12px;line-height:1.65;margin:0}
+.credit-page .credit-disclosures{padding:0 12px}
+.credit-disclosures .animated-disclosure+.animated-disclosure{border-top:1px solid var(--border)}
+.credit-disclosures .animated-disclosure>.disclosure-trigger{display:flex;align-items:center;gap:10px;padding:10px 0;min-height:64px;color:var(--forest);touch-action:manipulation}
+.credit-info-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:#edf2e8;color:var(--forest);transition:transform 200ms ease}
+.credit-info-copy{display:grid;gap:4px;flex:1;min-width:0}
+.credit-info-copy strong{font-size:13px;line-height:1.4;color:var(--ink)}
+.credit-info-copy small{font-size:11px;color:var(--muted);line-height:1.4}
+.credit-chevron{width:8px;height:8px;flex:0 0 8px;margin:0 5px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform var(--disclosure-duration) var(--disclosure-easing)}
+.credit-disclosures [data-open=true] .credit-chevron{transform:rotate(225deg)}
+.credit-disclosures .disclosure-trigger:active .credit-info-icon{transform:scale(.94)}
+.credit-disclosures .disclosure-inner>p{margin:0;padding:0 4px 14px 50px;font-size:12px;color:var(--muted);line-height:1.65}
+.credit-shop{grid-area:shop;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:999px;background:var(--forest);color:white;text-decoration:none;font-size:14px;font-weight:650}
+.credit-footnote{font-size:11px;line-height:1.6;color:var(--muted);margin:0;text-align:center}
+@media(max-width:767px){.credit-page>.credit-desktop-back{display:none}.account-page.credit-page{padding-top:20px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px))}}
+@media(min-width:768px){.credit-layout{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);grid-template-areas:"balance activity" "info activity" "shop activity";gap:18px}.credit-activity{align-self:stretch;display:flex;flex-direction:column}.credit-page .credit-history{flex:1;min-height:260px;padding:16px}.credit-history-empty{padding:32px 8px 20px}.credit-balance{padding:22px}}
+@media(min-width:1024px){.wallet-layout{grid-template-columns:minmax(248px,.30fr) minmax(0,.70fr);gap:28px}.wallet-workspace{gap:20px}.credit-layout{gap:16px}}
+@media(max-width:340px){.credit-balance{padding:16px}.credit-totals{gap:8px}.credit-totals>div+div{padding-left:8px}.credit-totals span{font-size:10px}.credit-page .credit-history{padding:10px}}

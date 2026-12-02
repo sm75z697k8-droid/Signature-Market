@@ -120,7 +120,7 @@ export function AccountPage() {
           </section>
         </div>
         <div className={isMemberPreview ? "account-secondary personal-sidebar" : "account-secondary"}>
-          {isMemberPreview && <div className="personal-sidebar-intro"><div className="personal-sidebar-identity"><div className="account-avatar">{avatar(24)}</div><div><strong>{isDemoSession ? demoProfile.name : 'Member preview'}</strong><p>{isDemoSession ? demoMember.email : 'Illustrative member profile'}</p></div></div><nav aria-label="Account overview"><a href="#account-overview" className="personal-overview-link" aria-current="page"><Icon name="all" size={20}/><span>Overview</span></a><a className="personal-membership-link" href={isDemoSession ? "?view=membership" : memberPreviewHref(tier,"membership")}><Icon name="plant" size={20}/><span>Membership</span></a></nav></div>}
+          {isMemberPreview && <div className="personal-sidebar-intro"><div className="personal-sidebar-identity"><div className="account-avatar">{avatar(24)}</div><div><strong>{isDemoSession ? demoProfile.name : 'Member preview'}</strong><p>{isDemoSession ? demoMember.email : 'Illustrative member profile'}</p></div></div><nav aria-label="Account overview"><a href="#account-overview" className="personal-overview-link" aria-current="page"><Icon name="all" size={20}/><span>Overview</span></a><a className="personal-membership-link" href={isDemoSession ? "?view=membership" : memberPreviewHref(tier,"membership")}><Icon name="plant" size={20}/><span>Membership</span></a><a className="personal-membership-link" href={isDemoSession ? "?view=credit" : memberPreviewHref(tier,"credit")}><Icon name="wallet" size={20}/><span>Store credit</span></a></nav></div>}
           <section className="account-card" id={isMemberPreview ? "personal-preferences" : undefined} tabIndex={isMemberPreview ? -1 : undefined} aria-labelledby="settings-title">
             <h2 id="settings-title">{isMemberPreview ? "Preferences" : "Account"}</h2>
             <div className="account-rows">{(isMemberPreview ? preferences : account).map(item => <button type="button" key={item.label} onClick={() => show(item)}><span className="account-row-icon"><Icon name={item.icon} size={21}/></span><span>{item.label}</span><Icon name="next" size={16}/></button>)}</div>
@@ -132,7 +132,7 @@ export function AccountPage() {
           {isDemoSession && <button type="button" className="personal-signout" onClick={signOut}><Icon name="logout" size={20}/> Sign out</button>}
         </div>
       </div>
-      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.8.5</span></p>
+      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.8.6</span></p>
       {notice && <div className="account-notice" role="region" aria-label="Feature availability"><p role="status">{notice}</p><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><Icon name="close" size={20}/></button></div>}
     </main>
   );

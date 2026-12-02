@@ -1,25 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { AnimatedDisclosure } from '../../components/AnimatedDisclosure/AnimatedDisclosure';
 import { Icon } from '../../components/Icon';
-import type { IconName } from '../../components/Icon';
 import { membershipTiers, tierNames } from './membershipTiers';
 import type { MembershipTier } from './membershipTiers';
 import { benefits, benefitValue, nextTier, requirementPurchases, requirementSpending, tierRequirements, qualificationMonths, membershipTerms } from './membershipRules';
 import { memberPreviewHref } from './storeCredit';
-import { clearDemoSession, demoInitials, readDemoProfile } from './demoSession';
+import { AccountSectionSidebar } from './AccountSectionSidebar';
 import './MembershipBenefitsPage.css';
 
-const navItems = [
-  { view:'membership', label:'Membership', icon:'plant' },
-  { view:'profile', label:'Personal information', icon:'account' },
-  { view:'addresses', label:'Delivery addresses', icon:'location' },
-  { view:'notifications', label:'Notifications', icon:'notification' },
-  { view:'privacy', label:'Privacy & security', icon:'security' },
-] as const satisfies readonly { view: string; label: string; icon: IconName }[];
 
 export function MembershipBenefitsPage({tier, demo}: {tier: MembershipTier; demo: boolean}) {
-  const [notice,setNotice] = useState('');
-  const profile = readDemoProfile();
   const next = nextTier(tier);
   const back = demo ? './' : memberPreviewHref(tier);
   const birthday = benefitValue('birthday',tier);
@@ -34,15 +24,7 @@ export function MembershipBenefitsPage({tier, demo}: {tier: MembershipTier; demo
   return <main id="main" className="account-page rewards-page signature-personal">
     <a className="account-back rewards-desktop-back" href={back}><Icon name="back" size={18}/> Back to my account</a>
     <div className="rewards-layout">
-      <aside className="account-card rewards-sidebar" aria-label="Account navigation">
-        <div className="personal-sidebar-identity"><div className="account-avatar">{demo && profile.avatar==='initials'?demoInitials(profile.name):<Icon name="account" size={24}/>}</div><div><strong>{demo?profile.name:'Member preview'}</strong><p>My account</p></div></div>
-        <nav aria-label="Account sections">
-          <a href={back}><Icon name="all" size={20}/><span>Overview</span></a>
-          {navItems.map(item=><a key={item.view} href={demo?'?view='+item.view:memberPreviewHref(tier,item.view)} aria-current={item.view==='membership'?'page':undefined}><Icon name={item.icon} size={20}/><span>{item.label}</span></a>)}
-        </nav>
-        <div className="rewards-side-support"><p>SUPPORT</p><a href={back+'#account-support-title'}><Icon name="help" size={20}/><span>Help & support</span></a></div>
-        {demo&&<button className="rewards-signout" type="button" onClick={()=>{if(clearDemoSession())window.location.replace('./');else setNotice('Unable to clear the demo session. Close this tab to end it.');}}><Icon name="logout" size={20}/> Sign out</button>}
-      </aside>
+      <AccountSectionSidebar tier={tier} demo={demo} active="membership"/>
       <div className="rewards-workspace">
         <div className="rewards-heading"><p className="account-eyebrow">SIGNATURE REWARDS</p><h1>Your membership</h1><p>Enjoy more with every purchase.</p></div>
         <div className="rewards-overview">
@@ -74,8 +56,7 @@ export function MembershipBenefitsPage({tier, demo}: {tier: MembershipTier; demo
           <AnimatedDisclosure heading={<><Icon name="security" size={22}/><span><strong>Membership terms</strong><small>Eligibility and restrictions</small></span><i className="rewards-chevron" aria-hidden="true"/></>}><ul className="rewards-terms">{membershipTerms.map(term=><li key={term}>{term}</li>)}</ul></AnimatedDisclosure>
         </div>
         <a href="../" className="rewards-shop"><Icon name="bag" size={21}/> Continue shopping</a>
-        <p className="rewards-footnote">Development preview · V1.5.8.5. Benefits and requirements follow the supplied membership reference. Current policy validity and live account progress are not verified.</p>
-        {notice&&<p role="status" className="rewards-muted">{notice}</p>}
+        <p className="rewards-footnote">Development preview · V1.5.8.6. Benefits and requirements follow the supplied membership reference. Current policy validity and live account progress are not verified.</p>
       </div>
     </div>
   </main>;

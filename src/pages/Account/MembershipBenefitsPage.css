@@ -40,15 +40,15 @@
 .rewards-benefit-value{color:var(--forest)}
 .rewards-benefit p{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
 .rewards-disclosures{padding:0 14px}
-.rewards-disclosures details+details{border-top:1px solid var(--border)}
-.rewards-disclosures summary{display:flex;align-items:center;gap:11px;min-height:68px;list-style:none;cursor:pointer;color:var(--forest);padding:10px 0}
-.rewards-disclosures summary::-webkit-details-marker{display:none}
-.rewards-disclosures summary>span{flex:1;display:grid;gap:4px}
-.rewards-disclosures summary strong{font-size:13px;color:var(--ink)}
-.rewards-disclosures summary small{font-size:11px;color:var(--muted)}
-.rewards-chevron{width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:0 4px;transition:transform 180ms ease}
-.rewards-disclosures details[open] .rewards-chevron{transform:rotate(225deg)}
-.rewards-disclosures summary:focus-visible{outline:2px solid var(--forest);outline-offset:2px;border-radius:8px}
+.rewards-disclosures .animated-disclosure+.animated-disclosure{border-top:1px solid var(--border)}
+.rewards-disclosures .disclosure-trigger{display:flex;align-items:center;gap:11px;min-height:68px;list-style:none;cursor:pointer;color:var(--forest);padding:10px 0}
+.rewards-disclosures .disclosure-trigger::-webkit-details-marker{display:none}
+.rewards-disclosures .disclosure-trigger>span{flex:1;display:grid;gap:4px}
+.rewards-disclosures .disclosure-trigger strong{font-size:13px;color:var(--ink)}
+.rewards-disclosures .disclosure-trigger small{font-size:11px;color:var(--muted)}
+.rewards-chevron{width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:0 4px;transition:transform var(--disclosure-duration) var(--disclosure-easing)}
+.rewards-disclosures .animated-disclosure[data-open=true] .rewards-chevron{transform:rotate(225deg)}
+.rewards-disclosures .disclosure-trigger:focus-visible{outline:2px solid var(--forest);outline-offset:2px;border-radius:8px}
 .rewards-comparison{padding-bottom:14px}
 .rewards-comparison table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;line-height:1.45}
 .rewards-comparison caption{text-align:left;font-size:11px;color:var(--muted);padding:0 0 10px}

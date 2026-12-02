@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatedDisclosure } from '../../components/AnimatedDisclosure/AnimatedDisclosure';
 import { Icon } from '../../components/Icon';
 import type { IconName } from '../../components/Icon';
 import { clearDemoSession, demoInitials, demoMember, readDemoProfile, resetDemoProfile, writeDemoProfile } from './demoSession';
@@ -97,10 +98,9 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
     <div className="account-page-heading"><div><p className="account-eyebrow">MY SIGNATURE</p><h1>{active.label}</h1></div><span className="account-guest">{demo ? 'Demo account' : 'Preview'}</span></div>
     <p className="settings-test-note"><Icon name="security" size={18}/>{demo ? 'Demo only. Use fictional details. Changes stay in this browser tab.' : 'Read-only preview. Sign in to the demo to edit.'}</p>
     <div className="settings-layout">
-      <details className="settings-mobile-nav account-card">
-        <summary><Icon name={active.icon} size={22}/><span><small>Account settings</small><strong>{active.label}</strong></span><span className="settings-chevron" aria-hidden="true"/></summary>
+      <AnimatedDisclosure className="settings-mobile-nav account-card" heading={<><Icon name={active.icon} size={22}/><span><small>Account settings</small><strong>{active.label}</strong></span><span className="settings-chevron" aria-hidden="true"/></>}>
         <nav aria-label="Account settings menu">{sections.map(item => <a key={item.id} href={hrefFor(item.id)} aria-current={view === item.id ? 'page' : undefined}><Icon name={item.icon} size={20}/><span>{item.label}</span>{view === item.id && <span className="settings-current-marker" aria-hidden="true"/>}</a>)}</nav>
-      </details>
+      </AnimatedDisclosure>
       <nav className="settings-nav account-card" aria-label="Account settings">
         <a className="settings-nav-overview" href={overviewHref}><Icon name="all" size={20}/> Overview</a>
         {sections.map(item => <a key={item.id} href={hrefFor(item.id)} aria-current={view === item.id ? 'page' : undefined}><Icon name={item.icon} size={20}/><span>{item.label}</span></a>)}
@@ -129,6 +129,6 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
         {!demo && <a className="settings-test-signin" href="?view=signin">Start test sign-in <Icon name="next" size={17}/></a>}
       </div>
     </div>
-    <p className="account-footer">Development preview · V1.5.7.1</p>
+    <p className="account-footer">Development preview · V1.5.8.1</p>
   </main>;
 }

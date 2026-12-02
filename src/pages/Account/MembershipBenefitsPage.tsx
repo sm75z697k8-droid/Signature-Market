@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatedDisclosure } from '../../components/AnimatedDisclosure/AnimatedDisclosure';
 import { Icon } from '../../components/Icon';
 import type { IconName } from '../../components/Icon';
 import { membershipTiers, tierNames } from './membershipTiers';
@@ -67,13 +68,13 @@ export function MembershipBenefitsPage({tier, demo}: {tier: MembershipTier; demo
           <div className="rewards-benefits">{benefits.filter(b=>b.values[tier]!==null).map(b=><div className="rewards-benefit" key={b.id}><span className="rewards-benefit-icon"><Icon name={b.icon} size={22}/></span><div><h3>{b.label}{b.values[tier]!=='Included'&&<span className="rewards-benefit-value"> · {b.values[tier]}</span>}</h3><p>{b.detail}</p></div></div>)}</div>
         </section>
         <div className="account-card rewards-disclosures">
-          <details><summary><Icon name="all" size={22}/><span><strong>Compare all tiers</strong><small>Blue, Gold and Platinum</small></span><i className="rewards-chevron" aria-hidden="true"/></summary>
+          <AnimatedDisclosure heading={<><Icon name="all" size={22}/><span><strong>Compare all tiers</strong><small>Blue, Gold and Platinum</small></span><i className="rewards-chevron" aria-hidden="true"/></>}>
             <div className="rewards-comparison"><table><caption>Membership benefits and qualification requirements</caption><thead><tr><th scope="col">Benefit</th>{membershipTiers.map(t=><th key={t} scope="col" data-tier={t} className={t===tier?'rewards-current-column':undefined}>{tierNames[t]}</th>)}</tr></thead><tbody>{benefits.map(b=><tr key={b.id}><th scope="row">{b.label}</th>{membershipTiers.map(t=><td key={t} className={t===tier?'rewards-current-column':undefined}>{b.values[t]==='Included'?<span aria-label="Included" className="rewards-included">✓</span>:b.values[t]??<span aria-label="Not included">—</span>}</td>)}</tr>)}<tr><th scope="row">Purchases (12 months)</th>{membershipTiers.map(t=><td key={t} className={t===tier?'rewards-current-column':undefined}>{requirementPurchases(t)}</td>)}</tr><tr><th scope="row">Spending (12 months)</th>{membershipTiers.map(t=><td key={t} className={t===tier?'rewards-current-column':undefined}>{requirementSpending(t)}</td>)}</tr></tbody></table></div>
-          </details>
-          <details><summary><Icon name="security" size={22}/><span><strong>Membership terms</strong><small>Eligibility and restrictions</small></span><i className="rewards-chevron" aria-hidden="true"/></summary><ul className="rewards-terms">{membershipTerms.map(term=><li key={term}>{term}</li>)}</ul></details>
+          </AnimatedDisclosure>
+          <AnimatedDisclosure heading={<><Icon name="security" size={22}/><span><strong>Membership terms</strong><small>Eligibility and restrictions</small></span><i className="rewards-chevron" aria-hidden="true"/></>}><ul className="rewards-terms">{membershipTerms.map(term=><li key={term}>{term}</li>)}</ul></AnimatedDisclosure>
         </div>
         <a href="../" className="rewards-shop"><Icon name="bag" size={21}/> Continue shopping</a>
-        <p className="rewards-footnote">Development preview · V1.5.8. Benefits and requirements follow the supplied membership reference. Current policy validity and live account progress are not verified.</p>
+        <p className="rewards-footnote">Development preview · V1.5.8.1. Benefits and requirements follow the supplied membership reference. Current policy validity and live account progress are not verified.</p>
         {notice&&<p role="status" className="rewards-muted">{notice}</p>}
       </div>
     </div>

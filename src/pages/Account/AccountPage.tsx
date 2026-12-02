@@ -132,7 +132,7 @@ export function AccountPage() {
           {isDemoSession && <button type="button" className="personal-signout" onClick={signOut}><Icon name="logout" size={20}/> Sign out</button>}
         </div>
       </div>
-      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.8</span></p>
+      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.8.1</span></p>
       {notice && <div className="account-notice" role="region" aria-label="Feature availability"><p role="status">{notice}</p><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><Icon name="close" size={20}/></button></div>}
     </main>
   );

@@ -158,7 +158,7 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
         </form>}
         {view === 'notifications' && <form className="account-card settings-panel" onSubmit={event => {event.preventDefault();save();}}>
           <h2>Notification preferences</h2><p className="settings-description">Preview preference controls. These settings do not send any messages.</p>
-          <div className="settings-notifications">{notificationOptions.map(item => <label key={item.key} className="settings-notification"><span><strong>{item.label}</strong><small>{item.detail}</small></span><input type="checkbox" role="switch" checked={draft[item.key]} disabled={!demo} onChange={event => update(item.key,event.target.checked)}/></label>)}</div>
+          <div className="settings-notifications">{notificationOptions.map(item => <label key={item.key} className="settings-notification"><span><strong>{item.label}</strong><small>{item.detail}</small></span><span className="settings-switch"><input type="checkbox" role="switch" checked={draft[item.key]} disabled={!demo} onChange={event => update(item.key,event.target.checked)}/><span className="settings-switch-track" aria-hidden="true"><span className="settings-switch-thumb"/></span></span></label>)}</div>
           <div className={`settings-actions${dirty ? " has-changes" : ""}`}><button type="button" className="settings-secondary-button settings-cancel" disabled={!dirty} onClick={() => {setDraft(saved);setFeedback('');setError(false);}}>Cancel changes</button><button className="settings-primary-button" type="submit" disabled={!demo || !dirty}>Save preferences</button></div>
         </form>}
         {view === 'addresses' && <section className="account-card settings-panel"><h2>Saved delivery addresses</h2><div className="settings-empty"><span className="settings-avatar"><Icon name="location" size={28}/></span><strong>Address service not connected</strong><p>Saved addresses will be available after secure account and checkout integration. This preview does not collect addresses.</p></div></section>}
@@ -169,6 +169,6 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
         {!demo && <a className="settings-test-signin" href="?view=signin">Start test sign-in <Icon name="next" size={17}/></a>}
       </div>
     </div>
-    <p className="account-footer">Development preview · V1.5.8.4</p>
+    <p className="account-footer">Development preview · V1.5.8.5</p>
   </main>;
 }

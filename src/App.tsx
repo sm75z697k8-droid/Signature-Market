@@ -1,11 +1,20 @@
 import { Header } from './components/Header/Header';
 import { AccountPage } from './pages/Account/AccountPage';
+import { isSettingsView } from './pages/Account/AccountSettingsPage';
+import { SettingsMobileHeader } from './pages/Account/SettingsMobileHeader';
+import { readDemoSession } from './pages/Account/demoSession';
+import { memberPreviewHref, previewTier } from './pages/Account/storeCredit';
 
 export default function App(){
   const accountPage = /(?:^|\/)account(?:\/index\.html|\/)?$/.test(window.location.pathname);
-  if (accountPage) return <><a className="skip-link" href="#main">Skip to content</a><Header accountPage/><AccountPage/></>;
+  if (accountPage) {
+    const params = new URLSearchParams(window.location.search);
+    const demo = readDemoSession();
+    const settings = isSettingsView(params.get("view")) && (demo !== null || params.get("preview") === "member");
+    return <><a className="skip-link" href="#main">Skip to content</a>{settings ? <><div className="settings-storefront-header"><Header accountPage/></div><SettingsMobileHeader backHref={demo ? "./" : memberPreviewHref(previewTier(params.get("tier")))}/></> : <Header accountPage/>}<AccountPage/></>;
+  }
   return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main" className="preview">
-    <p className="preview-label">DEVELOPMENT PREVIEW · V1.5.7</p>
+    <p className="preview-label">DEVELOPMENT PREVIEW · V1.5.7.1</p>
     <h1>Header & navigation preview</h1>
     <p>Explore the shopping menu, desktop category shortcuts or smart scrolling header.</p>
     <section className="scroll-preview" aria-label="Development scroll test">

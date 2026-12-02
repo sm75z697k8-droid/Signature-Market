@@ -3,8 +3,11 @@ import { createPortal } from 'react-dom';
 import { AnimatedDisclosure } from '../../components/AnimatedDisclosure/AnimatedDisclosure';
 import { Icon } from '../../components/Icon';
 import type { IconName } from '../../components/Icon';
-import { clearDemoSession, demoInitials, demoMember, readDemoProfile, resetDemoProfile, writeDemoProfile } from './demoSession';
+import { clearDemoSession, demoMember, readDemoProfile, resetDemoProfile, writeDemoProfile } from './demoSession';
 import type { DemoProfile } from './demoSession';
+import { avatars, avatarDetails } from './avatars';
+import type { AvatarId } from './avatars';
+import { MemberAvatar } from './MemberAvatar';
 import { memberPreviewHref } from './storeCredit';
 import type { MembershipTier } from './membershipTiers';
 import './AccountSettingsPage.css';
@@ -28,6 +31,7 @@ const notificationOptions = [
 export function AccountSettingsPage({ view, demo, tier }: { view: AccountSettingsView; demo: boolean; tier: MembershipTier }) {
   const [saved, setSaved] = useState(readDemoProfile);
   const [draft, setDraft] = useState(saved);
+  const [avatarChoice,setAvatarChoice] = useState<AvatarId>(saved.avatar);
   const [feedback, setFeedback] = useState('');
   const [error, setError] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -54,6 +58,7 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
   function openAvatar() {
     const dialog = avatarDialog.current;
     if (!demo || !dialog || dialog.open) return;
+    setAvatarChoice(draft.avatar);
     // Dismiss the keyboard before measuring Safari's visible viewport.
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     const body = document.body;
@@ -129,7 +134,8 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
     if (clearDemoSession()) window.location.replace('./');
     else { setError(true); setFeedback('Unable to clear the test session. Close this tab to end it.'); }
   }
-  const avatar = (style: DemoProfile['avatar']) => style === 'initials' ? <span>{demoInitials(draft.name) || 'DM'}</span> : <Icon name="account" size={28}/>;
+  const selectedAvatar = avatarDetails(avatarChoice);
+  const draftAvatar = avatarDetails(draft.avatar);
   return <main id="main" className="account-page account-settings-page">
     <a href={overviewHref} className="account-back settings-desktop-back"><Icon name="back" size={18}/> Back to my account</a>
     <div className="account-page-heading"><div><p className="account-eyebrow">MY SIGNATURE</p><h1>{active.label}</h1></div><span className="account-guest">{demo ? 'Demo account' : 'Preview'}</span></div>
@@ -148,9 +154,21 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
       <div className="settings-content">
         {view === 'profile' && <form className="account-card settings-panel" onSubmit={event => { event.preventDefault(); save(); }}>
           <h2 className="settings-profile-heading">Profile details</h2><p className="settings-description settings-profile-description">Manage how your test account appears in the dashboard.</p>
-          <button type="button" ref={avatarTrigger} className="settings-avatar-trigger" disabled={!demo} aria-haspopup="dialog" onClick={openAvatar}><span className="settings-avatar">{avatar(draft.avatar)}</span><span className="settings-avatar-copy"><strong>Profile avatar</strong><small>Change avatar</small></span><Icon name="next" size={18}/></button>
-          {createPortal(<dialog ref={avatarDialog} className="settings-avatar-sheet" aria-labelledby="avatar-sheet-title" onClose={()=>{if(!avatarDialog.current?.open)restoreAvatarPage();}} onCancel={event=>{event.preventDefault();closeAvatar();}} onClick={event=>{if(event.target===event.currentTarget)closeAvatar();}}><div className="settings-sheet-panel"><div className="settings-sheet-heading"><h2 id="avatar-sheet-title">Choose avatar</h2><button type="button" aria-label="Close avatar picker" autoFocus onClick={closeAvatar}><Icon name="close" size={22}/></button></div><div className="settings-avatar-options">{(['icon','initials'] as const).map(style=><button key={style} type="button" aria-pressed={draft.avatar===style} onClick={()=>{update('avatar',style);closeAvatar();}}><span className="settings-avatar">{avatar(style)}</span><span>{style==='icon'?'Default':'Initials'}</span></button>)}</div></div></dialog>, document.body)}
-          <fieldset disabled={!demo} className="settings-avatar-field"><legend>Profile avatar</legend><div className="settings-avatar-options">{(['icon','initials'] as const).map(style => <button key={style} type="button" aria-pressed={draft.avatar === style} onClick={() => update('avatar',style)}><span className="settings-avatar">{avatar(style)}</span><span>{style === 'icon' ? 'Default' : 'Initials'}</span></button>)}</div></fieldset>
+          <button type="button" ref={avatarTrigger} className="settings-avatar-trigger mascot-avatar-trigger" disabled={!demo} aria-haspopup="dialog" onClick={openAvatar}><span className="settings-avatar"><MemberAvatar id={draft.avatar}/></span><span className="settings-avatar-copy"><strong>{draftAvatar.name}</strong><small>Change avatar</small></span><Icon name="next" size={18}/></button>
+          {createPortal(<dialog ref={avatarDialog} className="settings-avatar-sheet mascot-avatar-sheet" aria-labelledby="avatar-sheet-title" onClose={()=>{if(!avatarDialog.current?.open)restoreAvatarPage();}} onCancel={event=>{event.preventDefault();closeAvatar();}} onClick={event=>{if(event.target===event.currentTarget)closeAvatar();}}>
+            <div className="settings-sheet-panel mascot-sheet-panel">
+              <div className="settings-sheet-heading"><h2 id="avatar-sheet-title">Choose your avatar</h2><button type="button" aria-label="Close avatar picker" autoFocus onClick={closeAvatar}><Icon name="close" size={22}/></button></div>
+              <div className="mascot-feature" aria-live="polite">
+                <div className="mascot-feature-image" key={selectedAvatar.id}><MemberAvatar id={selectedAvatar.id}/></div>
+                <h3>{selectedAvatar.name}</h3><p>{selectedAvatar.description}</p>
+              </div>
+              <div className="mascot-options" role="group" aria-label="Choose a Signature Market character">
+                {avatars.map(item=><button key={item.id} type="button" aria-label={item.name+' — '+item.food} aria-pressed={avatarChoice===item.id} onClick={()=>setAvatarChoice(item.id)}><span className="mascot-option-picture"><MemberAvatar id={item.id}/>{avatarChoice===item.id&&<span className="mascot-check" aria-hidden="true">✓</span>}</span><span className="mascot-option-label">{item.food}</span></button>)}
+              </div>
+              <button type="button" className="settings-primary-button mascot-confirm" onClick={()=>{update('avatar',avatarChoice);closeAvatar();}}>Use this avatar</button>
+              <p className="mascot-save-note">Save changes in your profile to keep your selection.</p>
+            </div>
+          </dialog>, document.body)}
           <label className="settings-field">Display name<input type="text" value={draft.name} onChange={event => update('name', event.target.value)} maxLength={60} required readOnly={!demo} autoComplete="off" spellCheck={false}/></label>
           <label className="settings-field">Email address<span className="settings-locked-field"><input type="email" value={demoMember.email} readOnly autoComplete="off"/><Icon name="security" size={17}/></span><small>Changes require account verification.</small></label>
           <div className="settings-field"><span>Mobile number</span><div className="settings-locked-value"><span>Not connected</span><Icon name="security" size={17}/></div><small>Requires verified authentication.</small></div>
@@ -169,6 +187,6 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
         {!demo && <a className="settings-test-signin" href="?view=signin">Start test sign-in <Icon name="next" size={17}/></a>}
       </div>
     </div>
-    <p className="account-footer">Development preview · V1.5.8.6</p>
+    <p className="account-footer">Development preview · V1.5.9</p>
   </main>;
 }

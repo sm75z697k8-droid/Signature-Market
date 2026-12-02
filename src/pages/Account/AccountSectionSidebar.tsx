@@ -3,7 +3,8 @@ import { Icon } from '../../components/Icon';
 import type { IconName } from '../../components/Icon';
 import { memberPreviewHref } from './storeCredit';
 import type { MembershipTier } from './membershipTiers';
-import { clearDemoSession, demoInitials, readDemoProfile } from './demoSession';
+import { clearDemoSession, readDemoProfile } from './demoSession';
+import { MemberAvatar } from './MemberAvatar';
 import './AccountSectionSidebar.css';
 
 const items = [
@@ -20,7 +21,7 @@ export function AccountSectionSidebar({tier,demo,active}: {tier:MembershipTier;d
   const profile=readDemoProfile();
   const back=demo?'./':memberPreviewHref(tier);
   return <aside className="account-card account-section-sidebar" aria-label="Account navigation">
-    <div className="section-sidebar-identity"><div className="account-avatar">{demo&&profile.avatar==='initials'?demoInitials(profile.name):<Icon name="account" size={24}/>}</div><div><strong>{demo?profile.name:'Member preview'}</strong><p>My account</p></div></div>
+    <div className="section-sidebar-identity"><div className="account-avatar"><MemberAvatar id={profile.avatar}/></div><div><strong>{demo?profile.name:'Member preview'}</strong><p>My account</p></div></div>
     <nav aria-label="Account sections">
       <a href={back}><Icon name="all" size={20}/><span>Overview</span></a>
       {items.map(item=><a key={item.view} href={demo?'?view='+item.view:memberPreviewHref(tier,item.view)} aria-current={active===item.view?'page':undefined}><Icon name={item.icon} size={20}/><span>{item.label}</span></a>)}

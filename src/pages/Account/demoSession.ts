@@ -1,5 +1,7 @@
 import { membershipTiers } from './membershipTiers';
 import type { MembershipTier } from './membershipTiers';
+import { defaultAvatar, isAvatarId } from './avatars';
+import type { AvatarId } from './avatars';
 
 // UI testing only. Never use this browser flag for authentication or authorization.
 const key = 'signature-market.demo-session.v1';
@@ -22,19 +24,23 @@ export function clearDemoSession(): boolean {
   catch { return false; }
 }
 
-export type DemoProfile = { name: string; avatar: 'icon' | 'initials'; orderUpdates: boolean; offers: boolean; membershipUpdates: boolean };
-const defaultProfile: DemoProfile = { name: demoMember.name, avatar: 'icon', orderUpdates: true, offers: false, membershipUpdates: false };
+export type DemoProfile = { name: string; avatar: AvatarId; orderUpdates: boolean; offers: boolean; membershipUpdates: boolean };
+const defaultProfile: DemoProfile = { name: demoMember.name, avatar: defaultAvatar, orderUpdates: true, offers: false, membershipUpdates: false };
 function validProfile(value: unknown): value is DemoProfile {
   if (!value || typeof value !== 'object') return false;
   const v = value as Partial<DemoProfile>;
   return typeof v.name === 'string' && v.name.trim().length > 0 && v.name.length <= 60 && !/[\u0000-\u001f\u007f]/.test(v.name)
-    && (v.avatar === 'icon' || v.avatar === 'initials')
+    && isAvatarId(v.avatar)
     && typeof v.orderUpdates === 'boolean' && typeof v.offers === 'boolean' && typeof v.membershipUpdates === 'boolean';
 }
 export function readDemoProfile(): DemoProfile {
   if (!readDemoSession()) return { ...defaultProfile };
   try {
-    const value: unknown = JSON.parse(window.sessionStorage.getItem(profileKey) ?? 'null');
+    let value: unknown = JSON.parse(window.sessionStorage.getItem(profileKey) ?? 'null');
+    // Migrate the two legacy avatar styles without losing saved names or preferences.
+    if (value && typeof value === 'object' && 'avatar' in value && (value.avatar === 'icon' || value.avatar === 'initials')) {
+      value = { ...value, avatar: defaultAvatar };
+    }
     return validProfile(value) ? { name: value.name, avatar: value.avatar, orderUpdates: value.orderUpdates, offers: value.offers, membershipUpdates: value.membershipUpdates } : { ...defaultProfile };
   } catch { return { ...defaultProfile }; }
 }

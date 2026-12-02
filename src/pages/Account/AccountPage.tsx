@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '../../components/Icon';
 import type { IconName } from '../../components/Icon';
+import { MemberAvatar } from './MemberAvatar';
 import { MembershipBenefitsPage } from './MembershipBenefitsPage';
 import { MembershipCard } from './MembershipCard';
 import { DigitalMembershipCard } from './DigitalMembershipCard';
@@ -9,7 +10,7 @@ import type { MembershipTier } from './membershipTiers';
 import { StoreCreditPage } from './StoreCreditPage';
 import { memberPreviewHref, previewTier } from './storeCredit';
 import { DemoSignIn } from './DemoSignIn';
-import { clearDemoSession, demoMember, readDemoSession, writeDemoSession, readDemoProfile, demoInitials } from './demoSession';
+import { clearDemoSession, demoMember, readDemoSession, writeDemoSession, readDemoProfile } from './demoSession';
 import { AccountSettingsPage, isSettingsView } from './AccountSettingsPage';
 import type { AccountSettingsView } from './AccountSettingsPage';
 import './AccountPage.css';
@@ -65,7 +66,7 @@ export function AccountPage() {
     if (isMemberPreview && view) { window.location.assign(settingsHref(view)); return; }
     setNotice(item.detail);
   }
-  const avatar = (size: number) => isDemoSession && demoProfile.avatar === 'initials' ? <span>{demoInitials(demoProfile.name)}</span> : <Icon name="account" size={size}/>;
+  const avatar = (size: number) => <MemberAvatar id={isMemberPreview ? demoProfile.avatar : undefined} size={size}/>;
   const signIn = () => window.location.assign('?view=signin');
   function signOut() {
     if (!clearDemoSession()) { setNotice('Unable to clear the test session. Close this browser tab to end it.'); return; }
@@ -132,7 +133,7 @@ export function AccountPage() {
           {isDemoSession && <button type="button" className="personal-signout" onClick={signOut}><Icon name="logout" size={20}/> Sign out</button>}
         </div>
       </div>
-      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.8.6</span></p>
+      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.9</span></p>
       {notice && <div className="account-notice" role="region" aria-label="Feature availability"><p role="status">{notice}</p><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><Icon name="close" size={20}/></button></div>}
     </main>
   );

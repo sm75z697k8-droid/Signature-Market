@@ -1,0 +1,108 @@
+import { useEffect, useState } from 'react';
+import { Icon } from '../../components/Icon';
+import type { IconName } from '../../components/Icon';
+import { clearDemoSession, demoInitials, demoMember, readDemoProfile, resetDemoProfile, writeDemoProfile } from './demoSession';
+import type { DemoProfile } from './demoSession';
+import { memberPreviewHref } from './storeCredit';
+import type { MembershipTier } from './membershipTiers';
+import './AccountSettingsPage.css';
+
+const sections = [
+  { id: 'profile', label: 'Personal information', icon: 'account' },
+  { id: 'addresses', label: 'Delivery addresses', icon: 'location' },
+  { id: 'notifications', label: 'Notifications', icon: 'notification' },
+  { id: 'privacy', label: 'Privacy & security', icon: 'security' },
+] as const satisfies readonly { id: string; label: string; icon: IconName }[];
+export type AccountSettingsView = typeof sections[number]['id'];
+export function isSettingsView(value: string | null): value is AccountSettingsView {
+  return sections.some(item => item.id === value);
+}
+const notificationOptions = [
+  { key: 'orderUpdates', label: 'Order updates', detail: 'Delivery and order status preferences.' },
+  { key: 'offers', label: 'Offers and promotions', detail: 'Product campaigns and special offers.' },
+  { key: 'membershipUpdates', label: 'Membership updates', detail: 'Membership news and rewards.' },
+] as const;
+
+export function AccountSettingsPage({ view, demo, tier }: { view: AccountSettingsView; demo: boolean; tier: MembershipTier }) {
+  const [saved, setSaved] = useState(readDemoProfile);
+  const [draft, setDraft] = useState(saved);
+  const [feedback, setFeedback] = useState('');
+  const [error, setError] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const active = sections.find(item => item.id === view)!;
+  const overviewHref = demo ? './' : memberPreviewHref(tier);
+  const hrefFor = (next: AccountSettingsView) => demo ? '?view=' + next : memberPreviewHref(tier, next);
+  const dirty = JSON.stringify(saved) !== JSON.stringify(draft);
+  useEffect(() => {
+    const previous = document.title;
+    document.title = active.label + ' | Signature Market';
+    return () => { document.title = previous; };
+  }, [active.label]);
+  useEffect(() => {
+    if (!dirty) return;
+    function warn(event: BeforeUnloadEvent) { event.preventDefault(); event.returnValue = ''; }
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
+  function update<K extends keyof DemoProfile>(key: K, value: DemoProfile[K]) {
+    setDraft(current => ({ ...current, [key]: value }));
+    setFeedback('');
+    setError(false);
+  }
+  function save() {
+    if (!demo) return;
+    const next = { ...draft, name: draft.name.trim() };
+    if (!next.name || next.name.length > 60) {
+      setError(true); setFeedback('Enter a test display name between 1 and 60 characters.'); return;
+    }
+    if (!writeDemoProfile(next)) {
+      setError(true); setFeedback('Unable to save test settings in this browser tab.'); return;
+    }
+    setSaved(next); setDraft(next); setError(false);
+    setFeedback('Changes saved for this demo session only.');
+  }
+  function reset() {
+    if (!resetDemoProfile()) { setError(true); setFeedback('Unable to reset this test profile.'); return; }
+    const next = readDemoProfile();
+    setSaved(next); setDraft(next); setConfirmReset(false); setError(false);
+    setFeedback('Demo settings restored to their defaults.');
+  }
+  function signOut() {
+    if (clearDemoSession()) window.location.replace('./');
+    else { setError(true); setFeedback('Unable to clear the test session. Close this tab to end it.'); }
+  }
+  const avatar = (style: DemoProfile['avatar']) => style === 'initials' ? <span>{demoInitials(draft.name) || 'DM'}</span> : <Icon name="account" size={28}/>;
+  return <main id="main" className="account-page account-settings-page">
+    <a href={overviewHref} className="account-back"><Icon name="back" size={18}/> Back to my account</a>
+    <div className="account-page-heading"><div><p className="account-eyebrow">MY SIGNATURE</p><h1>{active.label}</h1></div><span className="account-guest">{demo ? 'Demo account' : 'Preview'}</span></div>
+    <p className="settings-test-note"><Icon name="security" size={18}/>{demo ? 'Test settings are stored in this browser tab only. Use fictional information, not your real details.' : 'Read-only design preview. Start a test sign-in to edit demo settings.'}</p>
+    <div className="settings-layout">
+      <nav className="settings-nav account-card" aria-label="Account settings">
+        <a className="settings-nav-overview" href={overviewHref}><Icon name="all" size={20}/> Overview</a>
+        {sections.map(item => <a key={item.id} href={hrefFor(item.id)} aria-current={view === item.id ? 'page' : undefined}><Icon name={item.icon} size={20}/><span>{item.label}</span></a>)}
+      </nav>
+      <div className="settings-content">
+        {view === 'profile' && <form className="account-card settings-panel" onSubmit={event => { event.preventDefault(); save(); }}>
+          <h2>Profile details</h2><p className="settings-description">Manage how your test account appears in the dashboard.</p>
+          <fieldset disabled={!demo} className="settings-avatar-field"><legend>Profile avatar</legend><div className="settings-avatar-options">{(['icon','initials'] as const).map(style => <button key={style} type="button" aria-pressed={draft.avatar === style} onClick={() => update('avatar',style)}><span className="settings-avatar">{avatar(style)}</span><span>{style === 'icon' ? 'Default' : 'Initials'}</span></button>)}</div></fieldset>
+          <label className="settings-field">Display name<input type="text" value={draft.name} onChange={event => update('name', event.target.value)} maxLength={60} required readOnly={!demo} autoComplete="off" spellCheck={false}/><small>Use a fictional name for this test.</small></label>
+          <label className="settings-field">Email address<input type="email" value={demoMember.email} readOnly autoComplete="off"/><small>Fixed demo email. Real email changes require account verification.</small></label>
+          <div className="settings-readonly"><span>Mobile number</span><strong>Not connected</strong><small>Phone number changes require verified authentication.</small></div>
+          <div className="settings-actions"><button type="button" className="settings-secondary-button" disabled={!dirty} onClick={() => { setDraft(saved); setFeedback(''); setError(false); }}>Cancel changes</button><button className="settings-primary-button" type="submit" disabled={!demo || !dirty}>Save changes</button></div>
+        </form>}
+        {view === 'notifications' && <form className="account-card settings-panel" onSubmit={event => {event.preventDefault();save();}}>
+          <h2>Notification preferences</h2><p className="settings-description">Preview preference controls. These settings do not send any messages.</p>
+          <div className="settings-notifications">{notificationOptions.map(item => <label key={item.key} className="settings-notification"><span><strong>{item.label}</strong><small>{item.detail}</small></span><input type="checkbox" role="switch" checked={draft[item.key]} disabled={!demo} onChange={event => update(item.key,event.target.checked)}/></label>)}</div>
+          <div className="settings-actions"><button type="button" className="settings-secondary-button" disabled={!dirty} onClick={() => {setDraft(saved);setFeedback('');setError(false);}}>Cancel changes</button><button className="settings-primary-button" type="submit" disabled={!demo || !dirty}>Save preferences</button></div>
+        </form>}
+        {view === 'addresses' && <section className="account-card settings-panel"><h2>Saved delivery addresses</h2><div className="settings-empty"><span className="settings-avatar"><Icon name="location" size={28}/></span><strong>Address service not connected</strong><p>Saved addresses will be available after secure account and checkout integration. This preview does not collect addresses.</p></div></section>}
+        {view === 'privacy' && <section className="account-card settings-panel"><h2>Account security</h2><p className="settings-description">This is not a real authenticated account.</p><div className="settings-readonly"><span>Password & verification</span><strong>Not connected</strong><small>Secure password changes and identity verification require the authentication service.</small></div><div className="settings-readonly"><span>Demo storage</span><strong>Current browser tab</strong><small>No real account information is requested or submitted to a customer database. Signing out clears test settings.</small></div>
+          {demo && <div className="settings-privacy-actions">{confirmReset ? <div className="settings-reset-confirm"><p>Restore the test display name, avatar and notification preferences to their defaults?</p><button className="settings-secondary-button" type="button" onClick={() => setConfirmReset(false)}>Cancel</button><button className="settings-primary-button" type="button" onClick={reset}>Reset settings</button></div> : <button className="settings-secondary-button" type="button" onClick={() => setConfirmReset(true)}>Reset demo settings</button>}<button className="settings-signout" type="button" onClick={signOut}><Icon name="logout" size={19}/> Sign out of demo</button></div>}
+        </section>}
+        {feedback && <p className={error ? 'settings-feedback is-error' : 'settings-feedback'} role="status">{feedback}</p>}
+        {!demo && <a className="settings-test-signin" href="?view=signin">Start test sign-in <Icon name="next" size={17}/></a>}
+      </div>
+    </div>
+    <p className="account-footer">Development preview · V1.5.7</p>
+  </main>;
+}

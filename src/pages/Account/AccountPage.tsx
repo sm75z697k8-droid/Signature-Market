@@ -8,7 +8,9 @@ import type { MembershipTier } from './membershipTiers';
 import { StoreCreditPage } from './StoreCreditPage';
 import { memberPreviewHref, previewTier } from './storeCredit';
 import { DemoSignIn } from './DemoSignIn';
-import { clearDemoSession, demoMember, readDemoSession, writeDemoSession } from './demoSession';
+import { clearDemoSession, demoMember, readDemoSession, writeDemoSession, readDemoProfile, demoInitials } from './demoSession';
+import { AccountSettingsPage, isSettingsView } from './AccountSettingsPage';
+import type { AccountSettingsView } from './AccountSettingsPage';
 import './AccountPage.css';
 import './SignaturePersonal.css';
 
@@ -54,7 +56,15 @@ export function AccountPage() {
   const isMemberPreview = isDemoSession || params.get('preview') === 'member';
   const [tier, setTier] = useState<MembershipTier>(() => demoTier ?? previewTier(params.get('tier')));
   const [notice, setNotice] = useState<string | null>(null);
-  const show = (item: AccountItem) => setNotice(item.detail);
+  const demoProfile = readDemoProfile();
+  const settingsHref = (view: AccountSettingsView) => isDemoSession ? '?view=' + view : memberPreviewHref(tier, view);
+  const settingsView = params.get('view');
+  function show(item: AccountItem) {
+    const view: AccountSettingsView | null = item.label === 'Personal information' ? 'profile' : item.label === 'Notifications' ? 'notifications' : item.label === 'Privacy & security' ? 'privacy' : item.icon === 'location' ? 'addresses' : null;
+    if (isMemberPreview && view) { window.location.assign(settingsHref(view)); return; }
+    setNotice(item.detail);
+  }
+  const avatar = (size: number) => isDemoSession && demoProfile.avatar === 'initials' ? <span>{demoInitials(demoProfile.name)}</span> : <Icon name="account" size={size}/>;
   const signIn = () => window.location.assign('?view=signin');
   function signOut() {
     if (!clearDemoSession()) { setNotice('Unable to clear the test session. Close this browser tab to end it.'); return; }
@@ -71,6 +81,7 @@ export function AccountPage() {
   }
   if (!isDemoSession && params.get('view') === 'signin') return <DemoSignIn/>;
   if (isMemberPreview && params.get('view') === 'credit') return <StoreCreditPage tier={tier} demo={isDemoSession}/>;
+  if (isMemberPreview && isSettingsView(settingsView)) return <AccountSettingsPage key={settingsView} view={settingsView} tier={tier} demo={isDemoSession}/>;
   return (
     <main id="main" className={isMemberPreview ? "account-page signature-personal" : "account-page"}>
       {isMemberPreview ? <div className="personal-heading"><h1>My account</h1><button type="button" className="personal-settings" aria-label="Go to preferences" onClick={() => { const section = document.getElementById('personal-preferences'); section?.scrollIntoView({block:'start', behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}); section?.focus({preventScroll:true}); }}><Icon name="settings" size={22}/></button></div> : <>
@@ -85,10 +96,10 @@ export function AccountPage() {
       <div className="account-layout">
         <div className="account-primary" id={isMemberPreview ? "account-overview" : undefined} tabIndex={isMemberPreview ? -1 : undefined}>
           <section className="account-welcome" aria-labelledby="account-welcome-title">
-            <div className="account-avatar"><Icon name="account" size={30}/></div>
-            <div className="personal-identity"><h2 id="account-welcome-title">{isDemoSession ? `Hello, ${demoMember.name}!` : isMemberPreview ? "Hello, Member" : "Hello, welcome!"}</h2><p>{isDemoSession ? demoMember.email : isMemberPreview ? "Illustrative member profile" : "Your everyday wellness journey."}</p>{isMemberPreview && <button type="button" className="personal-edit" onClick={() => show(account[0])}>Edit profile <Icon name="next" size={14}/></button>}</div>
+            <div className="account-avatar">{avatar(30)}</div>
+            <div className="personal-identity"><h2 id="account-welcome-title">{isDemoSession ? `Hello, ${demoProfile.name}!` : isMemberPreview ? "Hello, Member" : "Hello, welcome!"}</h2><p>{isDemoSession ? demoMember.email : isMemberPreview ? "Illustrative member profile" : "Your everyday wellness journey."}</p>{isMemberPreview && <button type="button" className="personal-edit" onClick={() => show(account[0])}>Edit profile <Icon name="next" size={14}/></button>}</div>
           </section>
-          {isMemberPreview && <div className="personal-desktop-intro"><h2>{isDemoSession ? `Hello, ${demoMember.name}!` : "Hello, Member"}</h2><p>Your membership and shopping, all in one place.</p></div>}
+          {isMemberPreview && <div className="personal-desktop-intro"><h2>{isDemoSession ? `Hello, ${demoProfile.name}!` : "Hello, Member"}</h2><p>Your membership and shopping, all in one place.</p></div>}
           {isMemberPreview ? <>
             <MembershipCard tier={tier} onBenefits={() => setNotice('Tier benefits and qualification requirements have not yet been verified.')} creditHref={isDemoSession ? '?view=credit' : memberPreviewHref(tier, 'credit')}>
               <DigitalMembershipCard tier={tier}/>
@@ -107,7 +118,7 @@ export function AccountPage() {
           </section>
         </div>
         <div className={isMemberPreview ? "account-secondary personal-sidebar" : "account-secondary"}>
-          {isMemberPreview && <div className="personal-sidebar-intro"><div className="personal-sidebar-identity"><div className="account-avatar"><Icon name="account" size={24}/></div><div><strong>{isDemoSession ? demoMember.name : 'Member preview'}</strong><p>{isDemoSession ? demoMember.email : 'Illustrative member profile'}</p></div></div><nav aria-label="Account overview"><a href="#account-overview" className="personal-overview-link" aria-current="page"><Icon name="all" size={20}/><span>Overview</span></a></nav></div>}
+          {isMemberPreview && <div className="personal-sidebar-intro"><div className="personal-sidebar-identity"><div className="account-avatar">{avatar(24)}</div><div><strong>{isDemoSession ? demoProfile.name : 'Member preview'}</strong><p>{isDemoSession ? demoMember.email : 'Illustrative member profile'}</p></div></div><nav aria-label="Account overview"><a href="#account-overview" className="personal-overview-link" aria-current="page"><Icon name="all" size={20}/><span>Overview</span></a></nav></div>}
           <section className="account-card" id={isMemberPreview ? "personal-preferences" : undefined} tabIndex={isMemberPreview ? -1 : undefined} aria-labelledby="settings-title">
             <h2 id="settings-title">{isMemberPreview ? "Preferences" : "Account"}</h2>
             <div className="account-rows">{(isMemberPreview ? preferences : account).map(item => <button type="button" key={item.label} onClick={() => show(item)}><span className="account-row-icon"><Icon name={item.icon} size={21}/></span><span>{item.label}</span><Icon name="next" size={16}/></button>)}</div>
@@ -119,7 +130,7 @@ export function AccountPage() {
           {isDemoSession && <button type="button" className="personal-signout" onClick={signOut}><Icon name="logout" size={20}/> Sign out</button>}
         </div>
       </div>
-      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.6</span></p>
+      <p className="account-footer">Everyday wellness, beautifully simple.<span>{isDemoSession ? 'Demo account · ' : ''}Development preview · V1.5.7</span></p>
       {notice && <div className="account-notice" role="region" aria-label="Feature availability"><p role="status">{notice}</p><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><Icon name="close" size={20}/></button></div>}
     </main>
   );

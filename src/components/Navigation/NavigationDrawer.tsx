@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../Icon';
-import { readDemoSession, demoMember } from '../../pages/Account/demoSession';
+import { readDemoSession, readDemoProfile } from '../../pages/Account/demoSession';
 import type { IconName } from '../Icon';
 const categoryIcons: Record<string, IconName> = { nuts: 'nuts', snacks: 'snacks', fruits: 'fruits', pantry: 'pantry', beverages: 'beverages', 'plant-origins': 'plant', gifts: 'gifts' };
 import { categories, discovery } from './navigation';
@@ -113,7 +113,7 @@ export function NavigationDrawer({ open, onClose, onSelect }: Props) {
         <div className="drawer-content">
           <button type="button" className="drawer-welcome" onClick={() => select('My account', 'account')}>
             <span className="drawer-account-icon"><Icon name="account" size={22}/></span>
-            <span className="drawer-welcome-copy"><strong>{demo ? 'Hello, ' + demoMember.name + '!' : 'Hello, welcome!'}</strong><small>{demo ? 'Test member account' : 'Sign in to enjoy member benefits'}</small></span>
+            <span className="drawer-welcome-copy"><strong>{demo ? 'Hello, ' + readDemoProfile().name + '!' : 'Hello, welcome!'}</strong><small>{demo ? 'Test member account' : 'Sign in to enjoy member benefits'}</small></span>
             <span className="drawer-chevron" aria-hidden="true"/>
           </button>
           <nav aria-label="Shopping navigation">

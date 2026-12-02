@@ -135,9 +135,12 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
     <div className="account-page-heading"><div><p className="account-eyebrow">MY SIGNATURE</p><h1>{active.label}</h1></div><span className="account-guest">{demo ? 'Demo account' : 'Preview'}</span></div>
     <p className="settings-test-note"><Icon name="security" size={18}/>{demo ? 'Demo only. Use fictional details. Changes stay in this browser tab.' : 'Read-only preview. Sign in to the demo to edit.'}</p>
     <div className="settings-layout">
-      <AnimatedDisclosure className="settings-mobile-nav account-card" heading={<><Icon name={active.icon} size={22}/><span><small>Account settings</small><strong>{active.label}</strong></span><span className="settings-chevron" aria-hidden="true"/></>}>
+      <div className="settings-selector" role="group" aria-labelledby="settings-selector-label">
+        <p id="settings-selector-label" className="settings-selector-label">Account settings</p>
+        <AnimatedDisclosure className="settings-mobile-nav account-card" heading={<><span className="settings-selector-icon"><Icon name={active.icon} size={22}/></span><strong className="settings-selector-title">{active.label}</strong><span className="settings-selector-chevron" aria-hidden="true"><span className="settings-chevron"/></span></>}>
         <nav aria-label="Account settings menu">{sections.map(item => <a key={item.id} href={hrefFor(item.id)} aria-current={view === item.id ? 'page' : undefined}><Icon name={item.icon} size={20}/><span>{item.label}</span>{view === item.id && <span className="settings-current-marker" aria-hidden="true"/>}</a>)}</nav>
-      </AnimatedDisclosure>
+        </AnimatedDisclosure>
+      </div>
       <nav className="settings-nav account-card" aria-label="Account settings">
         <a className="settings-nav-overview" href={overviewHref}><Icon name="all" size={20}/> Overview</a>
         {sections.map(item => <a key={item.id} href={hrefFor(item.id)} aria-current={view === item.id ? 'page' : undefined}><Icon name={item.icon} size={20}/><span>{item.label}</span></a>)}
@@ -166,6 +169,6 @@ export function AccountSettingsPage({ view, demo, tier }: { view: AccountSetting
         {!demo && <a className="settings-test-signin" href="?view=signin">Start test sign-in <Icon name="next" size={17}/></a>}
       </div>
     </div>
-    <p className="account-footer">Development preview · V1.5.8.3</p>
+    <p className="account-footer">Development preview · V1.5.8.4</p>
   </main>;
 }

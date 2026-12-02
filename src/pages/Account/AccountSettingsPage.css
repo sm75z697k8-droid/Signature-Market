@@ -53,7 +53,7 @@
 @media(max-width:360px){.account-settings-page .account-page-heading{flex-wrap:wrap}.settings-panel{padding-inline:12px}.settings-actions{grid-template-columns:1fr}}
 
 /* Mobile settings are contextual, not shopping navigation. */
-.settings-mobile-nav,.settings-avatar-trigger { display:none; }
+.settings-selector,.settings-avatar-trigger { display:none; }
 .settings-avatar-sheet { border:0; padding:0; background:transparent; color:var(--ink); position:fixed; inset:auto; top:var(--sheet-top,0px); left:var(--sheet-left,0px); width:var(--sheet-width,100%); height:var(--sheet-height,100dvh); max-width:none; max-height:none; margin:0; overflow:hidden; overscroll-behavior:contain; }
 .settings-avatar-sheet[open] { display:flex; align-items:center; justify-content:center; }
 .settings-avatar-sheet .settings-sheet-panel { width:min(100%,420px); max-height:100%; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
@@ -78,21 +78,23 @@
   .settings-test-note { font-size:11px; padding:10px 12px; margin-bottom:14px; }
   .settings-layout,.settings-content { gap:12px; }
   .settings-layout > .settings-nav { display:none; }
-  .settings-mobile-nav { display:block; padding:0; }
-  .settings-mobile-nav .disclosure-trigger { display:flex; align-items:center; gap:12px; padding:10px 14px; min-height:60px; color:var(--forest); cursor:pointer; list-style:none; }
-  .settings-mobile-nav .disclosure-trigger::-webkit-details-marker { display:none; }
-  .settings-mobile-nav .disclosure-trigger:focus-visible { outline:2px solid var(--forest); outline-offset:2px; border-radius:var(--radius-card); }
-  .settings-mobile-nav .disclosure-trigger > span:nth-child(2) { flex:1; min-width:0; display:grid; gap:3px; }
-  .settings-mobile-nav .disclosure-trigger small { color:var(--muted); font-size:10px; }
-  .settings-mobile-nav .disclosure-trigger strong { font-size:13px; font-weight:650; }
-  .settings-chevron { width:8px; height:8px; flex-shrink:0; margin:0 4px; border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:rotate(45deg); transition:transform 180ms ease; }
-  .settings-mobile-nav[data-open=true] .settings-chevron { transform:rotate(225deg); }
-  .settings-mobile-nav nav { display:grid; gap:3px; border-top:1px solid var(--border); padding:6px; }
-  .settings-mobile-nav nav a { display:flex; align-items:center; gap:10px; min-height:44px; padding:8px 10px; border-radius:9px; text-decoration:none; font-size:13px; color:var(--ink); }
+  .settings-selector { display:grid; gap:7px; min-width:0; }
+  .settings-selector-label { margin:0 0 0 2px; font-size:10px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); line-height:1.4; }
+  .settings-selector > .settings-mobile-nav { display:block; padding:0; border-radius:16px; }
+  .settings-selector .settings-mobile-nav > .disclosure-trigger { display:flex; align-items:center; gap:11px; min-height:60px; padding:9px 12px; color:var(--forest); cursor:pointer; border-radius:15px; touch-action:manipulation; }
+  .settings-selector .disclosure-trigger:focus-visible { outline:2px solid var(--forest); outline-offset:2px; }
+  .settings-selector-icon { display:grid; place-items:center; flex:0 0 40px; width:40px; height:40px; border-radius:11px; color:var(--forest); background:#edf2e8; transition:transform 200ms ease; }
+  .settings-selector-title { flex:1; min-width:0; font-size:14px; font-weight:650; line-height:1.4; overflow-wrap:anywhere; }
+  .settings-selector-chevron { flex:0 0 28px; width:28px; height:28px; display:grid; place-items:center; border-radius:50%; background:#f5f6f1; color:var(--forest); transition:transform 200ms ease; }
+  .settings-chevron { display:block; width:8px; height:8px; border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:translateY(-2px) rotate(45deg); transition:transform var(--disclosure-duration) var(--disclosure-easing); }
+  .settings-mobile-nav[data-open=true] .settings-chevron { transform:translateY(2px) rotate(225deg); }
+  .settings-selector .disclosure-trigger:active .settings-selector-icon,.settings-selector .disclosure-trigger:active .settings-selector-chevron { transform:scale(.94); transition-duration:120ms; }
+  .settings-mobile-nav nav { display:grid; gap:3px; border-top:1px solid var(--border); margin:0 10px; padding:6px 0 10px; }
+  .settings-mobile-nav nav a { display:flex; align-items:center; gap:10px; min-height:44px; padding:10px; border-radius:9px; text-decoration:none; font-size:13px; color:var(--ink); -webkit-tap-highlight-color:transparent; }
   .settings-mobile-nav nav a svg { color:var(--forest); flex-shrink:0; }
-  .settings-mobile-nav nav a > span:nth-child(2) { flex:1; }
+  .settings-mobile-nav nav a > span:nth-child(2) { flex:1; min-width:0; }
   .settings-mobile-nav nav a[aria-current=page] { background:#edf2e8; color:var(--forest); font-weight:650; }
-  .settings-current-marker { width:7px; height:7px; border-radius:50%; background:var(--forest); margin-right:5px; }
+  .settings-current-marker { width:7px; height:12px; flex:0 0 7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-2px) rotate(45deg); margin-right:6px; }
   .settings-panel { gap:14px; padding:16px; }
   .settings-profile-heading,.settings-profile-description,.settings-avatar-field { display:none; }
   .settings-avatar-trigger { display:flex; align-items:center; width:100%; gap:12px; padding:2px 0 14px; border:0; border-bottom:1px solid var(--border); background:transparent; color:var(--forest); text-align:left; min-height:64px; }
@@ -115,4 +117,4 @@
   .account-settings-page .account-footer { margin-top:20px; }
 }
 @keyframes settings-sheet-enter { from {transform:translateY(24px);opacity:0} to {transform:translateY(0);opacity:1} }
-@media(max-width:340px){.settings-panel{padding:12px}.settings-actions.has-changes{grid-template-columns:1fr}.settings-mobile-nav .disclosure-trigger{padding-inline:10px}}
+@media(max-width:340px){.settings-panel{padding:12px}.settings-actions.has-changes{grid-template-columns:1fr}.settings-selector .settings-mobile-nav > .disclosure-trigger{padding-inline:10px;gap:8px}}

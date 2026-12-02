@@ -74,7 +74,7 @@ export function MembershipBenefitsPage({tier, demo}: {tier: MembershipTier; demo
           <AnimatedDisclosure heading={<><Icon name="security" size={22}/><span><strong>Membership terms</strong><small>Eligibility and restrictions</small></span><i className="rewards-chevron" aria-hidden="true"/></>}><ul className="rewards-terms">{membershipTerms.map(term=><li key={term}>{term}</li>)}</ul></AnimatedDisclosure>
         </div>
         <a href="../" className="rewards-shop"><Icon name="bag" size={21}/> Continue shopping</a>
-        <p className="rewards-footnote">Development preview · V1.5.8.3. Benefits and requirements follow the supplied membership reference. Current policy validity and live account progress are not verified.</p>
+        <p className="rewards-footnote">Development preview · V1.5.8.4. Benefits and requirements follow the supplied membership reference. Current policy validity and live account progress are not verified.</p>
         {notice&&<p role="status" className="rewards-muted">{notice}</p>}
       </div>
     </div>
